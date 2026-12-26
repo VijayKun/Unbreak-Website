@@ -125,7 +125,7 @@ export default function DeveloperPage() {
       />
 
       {/* 1. Developer Introduction */}
-      <section className="pt-11 pb-14 md:pt-16 md:pb-16">
+      <section className="pt-8 pb-10 sm:pt-11 sm:pb-14 md:pt-16 md:pb-16">
         <div className="container-page">
           <div
             className={
@@ -139,7 +139,7 @@ export default function DeveloperPage() {
                 The person behind Unbreak
               </p>
 
-              <h1 className="font-display text-[clamp(2.75rem,6vw,4.75rem)] font-semibold tracking-[-0.042em] leading-[1.0] text-[#FAFAFA]">
+              <h1 className="font-display text-[clamp(2.25rem,6vw,4.75rem)] font-semibold tracking-[-0.042em] leading-[1.02] text-[#FAFAFA]">
                 Vijay Singh Kushwah
               </h1>
 
@@ -190,7 +190,7 @@ export default function DeveloperPage() {
       </section>
 
       {/* 2. Why I built Unbreak */}
-      <section className="hairline-t py-14 md:py-16">
+      <section className="hairline-t py-10 sm:py-14 md:py-16">
         <div className="container-page">
           <div className="max-w-[720px]">
             <p className="type-eyebrow !text-[#C4C4CC] mb-4">
@@ -223,7 +223,7 @@ export default function DeveloperPage() {
       </section>
 
       {/* 3. Engineering Philosophy */}
-      <section className="hairline-t py-14 md:py-16">
+      <section className="hairline-t py-10 sm:py-14 md:py-16">
         <div className="container-page">
           <div className="max-w-[680px] mb-9">
             <p className="type-eyebrow !text-[#C4C4CC] mb-3.5">
@@ -256,7 +256,7 @@ export default function DeveloperPage() {
       </section>
 
       {/* 4. Built in the open */}
-      <section className="hairline-t py-14 md:py-16">
+      <section className="hairline-t py-10 sm:py-14 md:py-16">
         <div className="container-page">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] gap-10 items-start">
             <div>
@@ -338,7 +338,7 @@ export default function DeveloperPage() {
       </section>
 
       {/* 5. Closing Statement */}
-      <section className="hairline-t py-16 md:py-20">
+      <section className="hairline-t py-12 sm:py-16 md:py-20">
         <div className="container-page">
           <p className="font-display font-semibold tracking-[-0.045em] leading-[0.96] text-[#FAFAFA] text-[clamp(2.75rem,7vw,5.25rem)]">
             <span className="block">Build more.</span>

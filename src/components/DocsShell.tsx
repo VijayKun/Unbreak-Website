@@ -51,6 +51,21 @@ export function DocsShell({
     setTocOpen(false);
   }, [pathname]);
 
+  // Prevent background scrolling while mobile docs drawer is open
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDrawerOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [drawerOpen]);
+
   // Automatically collect headings inside the article for "On this page"
   useEffect(() => {
     const article = document.getElementById("docs-article-content");
@@ -115,13 +130,13 @@ export function DocsShell({
 
   return (
     <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 py-8 lg:py-12">
-      {/* Mobile documentation controls */}
+      {/* Mobile documentation controls — 44px touch targets */}
       {!hideSidebar && (
-        <div className="lg:hidden flex items-center gap-2.5 pb-5 mb-6 border-b border-[#262626]">
+        <div className="lg:hidden flex flex-wrap items-center gap-2.5 pb-4 mb-6 border-b border-[#262626]">
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="inline-flex items-center gap-2 h-9 px-3 text-[13.5px] font-medium text-[#FAFAFA] bg-[#111111] border border-[#262626] rounded-[3px]"
+            className="inline-flex items-center gap-2 min-h-[44px] px-3.5 text-[14px] font-medium text-[#FAFAFA] bg-[#111111] border border-[#262626] rounded-[3px]"
             aria-label="Open documentation menu"
           >
             <PanelLeft className="w-4 h-4" aria-hidden="true" />
@@ -132,7 +147,7 @@ export function DocsShell({
             <button
               type="button"
               onClick={() => setTocOpen((v) => !v)}
-              className="inline-flex items-center gap-2 h-9 px-3 text-[13.5px] font-medium text-[#C4C4CC] bg-[#111111] border border-[#262626] rounded-[3px]"
+              className="inline-flex items-center gap-2 min-h-[44px] px-3.5 text-[14px] font-medium text-[#C4C4CC] bg-[#111111] border border-[#262626] rounded-[3px]"
               aria-expanded={tocOpen}
             >
               <List className="w-4 h-4" aria-hidden="true" />

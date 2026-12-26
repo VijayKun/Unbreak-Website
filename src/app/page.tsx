@@ -15,7 +15,7 @@ export default function HomePage() {
   return (
     <>
       {/* 1. Hero & Centerpiece Terminal */}
-      <section className="relative pt-12 pb-18 md:pt-18 md:pb-24 overflow-x-clip">
+      <section className="relative pt-8 pb-12 sm:pt-12 sm:pb-16 md:pt-18 md:pb-24 overflow-x-clip">
         <WinterSnow />
         <div className="container-page relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] gap-10 lg:gap-12 items-center">
@@ -38,7 +38,7 @@ export default function HomePage() {
                 your code.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <Link
                   href="#installation"
                   className="group btn-press inline-flex items-center justify-center gap-2 h-[46px] px-6 text-[14.5px] font-semibold bg-[#FAFAFA] text-[#080808] hover:bg-[#E4E4E7] rounded-[3px]"
@@ -74,7 +74,7 @@ export default function HomePage() {
       </section>
 
       {/* 2. Problem & Animated Regression Example */}
-      <section className="hairline-t py-18 md:py-22">
+      <section className="hairline-t py-12 sm:py-16 md:py-22">
         <div className="container-page">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] gap-10 lg:gap-14 items-center">
             <RevealBlock>
@@ -101,7 +101,7 @@ export default function HomePage() {
       </section>
 
       {/* 3. How Unbreak Works */}
-      <section className="hairline-t py-18 md:py-22">
+      <section className="hairline-t py-12 sm:py-16 md:py-22">
         <div className="container-page">
           <RevealBlock className="max-w-[680px]">
             <p className="type-eyebrow mb-4">How it works</p>
@@ -115,7 +115,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. Core Capabilities (Protect / Detect / Understand) */}
-      <section className="hairline-t py-18 md:py-22">
+      <section className="hairline-t py-12 sm:py-16 md:py-22">
         <div className="container-page">
           <RevealBlock className="max-w-[680px] mb-10">
             <p className="type-eyebrow mb-4">Capabilities</p>
@@ -129,14 +129,14 @@ export default function HomePage() {
       </section>
 
       {/* 5. Performance & Local-first Architecture */}
-      <section className="hairline-t py-18 md:py-22">
+      <section className="hairline-t py-12 sm:py-16 md:py-22">
         <div className="container-page">
           <BenchmarkSection />
         </div>
       </section>
 
       {/* 6. Agent Integrations Architecture */}
-      <section className="hairline-t py-18 md:py-22">
+      <section className="hairline-t py-12 sm:py-16 md:py-22">
         <div className="container-page">
           <IntegrationsDiagram />
         </div>
@@ -145,7 +145,7 @@ export default function HomePage() {
       {/* 7. Installation & Final CTA */}
       <section
         id="installation"
-        className="hairline-t py-18 md:py-24 scroll-mt-20"
+        className="hairline-t py-12 sm:py-16 md:py-24 scroll-mt-20"
       >
         <div className="container-page">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-12 lg:gap-16 items-start">
@@ -160,7 +160,7 @@ export default function HomePage() {
                 repository, build the CLI and start verifying locally.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <Link
                   href="/docs/installation"
                   className="group btn-press inline-flex items-center justify-center gap-2 h-[46px] px-6 text-[14.5px] font-semibold bg-[#FAFAFA] text-[#080808] hover:bg-[#E4E4E7] rounded-[3px]"

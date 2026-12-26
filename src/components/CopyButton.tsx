@@ -44,7 +44,7 @@ export function CopyButton({
       type="button"
       onClick={handleCopy}
       aria-label={copied ? "Copied to clipboard" : `${label} to clipboard`}
-      className={`btn-press inline-flex items-center gap-1.5 h-7 px-2.5 text-[11.5px] font-mono border border-[#262626] bg-[#080808] text-[#A1A1AA] hover:text-[#FAFAFA] hover:border-[#3F3F46] rounded-[2px] shrink-0 ${className}`}
+      className={`btn-press inline-flex items-center justify-center gap-1.5 min-h-[36px] sm:min-h-0 sm:h-7 px-3 sm:px-2.5 text-[12px] sm:text-[11.5px] font-mono border border-[#262626] bg-[#080808] text-[#C4C4CC] hover:text-[#FAFAFA] hover:border-[#3F3F46] rounded-[2px] shrink-0 ${className}`}
     >
       {copied ? (
         <>

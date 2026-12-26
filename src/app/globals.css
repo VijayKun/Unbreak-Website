@@ -32,6 +32,7 @@ html {
   background-color: #080808;
   color: #fafafa;
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
   overflow-x: clip;
 }
 

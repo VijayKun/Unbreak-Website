@@ -74,7 +74,7 @@ export function DocsSearch() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="w-full flex items-center justify-between gap-2 h-9 px-3 text-[13.5px] text-[#9E9EA8] bg-[#111111] border border-[#262626] hover:border-[#3F3F46] hover:text-[#FAFAFA] transition-colors rounded-[3px]"
+        className="w-full flex items-center justify-between gap-2 min-h-[44px] lg:min-h-0 lg:h-9 px-3 text-[14px] lg:text-[13.5px] text-[#B4B4BC] bg-[#111111] border border-[#262626] hover:border-[#3F3F46] hover:text-[#FAFAFA] transition-colors rounded-[3px]"
         aria-label="Search documentation"
       >
         <span className="inline-flex items-center gap-2 truncate">

@@ -79,6 +79,36 @@ export function IntegrationsDiagram() {
             ))}
           </div>
 
+          {/* Middle: Vertical animated connector on mobile */}
+          <div
+            className="flex sm:hidden flex-col items-center justify-center h-11 -my-2"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 120 44" className="w-32 h-11" fill="none">
+              <path
+                d="M16 0 C16 20, 60 18, 60 44"
+                stroke="#3F3F46"
+                strokeWidth="1"
+                strokeDasharray="4 4"
+                className="arch-flow-line"
+              />
+              <path
+                d="M60 0 L60 44"
+                stroke="#FAFAFA"
+                strokeWidth="1.2"
+                strokeDasharray="4 4"
+                className="arch-flow-line"
+              />
+              <path
+                d="M104 0 C104 20, 60 18, 60 44"
+                stroke="#3F3F46"
+                strokeWidth="1"
+                strokeDasharray="4 4"
+                className="arch-flow-line"
+              />
+            </svg>
+          </div>
+
           {/* Middle: Animated SVG connectors (desktop) */}
           <div
             className="hidden sm:flex items-center justify-center h-[258px]"

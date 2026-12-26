@@ -266,9 +266,9 @@ export function TerminalDemo() {
             </div>
           </div>
 
-          {/* Interactive step bar */}
+          {/* Interactive step bar — horizontally scrollable on narrow phones */}
           <div
-            className="grid grid-cols-5 border-b border-[#262626] bg-[#0D0D0D]"
+            className="flex sm:grid sm:grid-cols-5 overflow-x-auto scroll-x-clean border-b border-[#262626] bg-[#0D0D0D]"
             role="tablist"
             aria-label="Terminal demonstration steps"
           >
@@ -283,7 +283,7 @@ export function TerminalDemo() {
                   role="tab"
                   aria-selected={isCurrent}
                   onClick={() => jumpToPhase(phase.id)}
-                  className={`relative py-2.5 px-1 text-[11px] sm:text-[12px] font-mono transition-colors text-center truncate ${
+                  className={`relative py-3 sm:py-2.5 px-3 sm:px-1 min-w-[74px] sm:min-w-0 shrink-0 sm:shrink text-[11.5px] sm:text-[12px] font-mono transition-colors text-center whitespace-nowrap ${
                     isCurrent
                       ? "text-[#FAFAFA] bg-[#161616] font-medium"
                       : isDone
