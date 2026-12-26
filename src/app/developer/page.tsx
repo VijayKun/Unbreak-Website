@@ -9,6 +9,7 @@ const PAGE_DESCRIPTION =
 
 const GITHUB_PROFILE = "https://github.com/VijayKun";
 const LINKEDIN_PROFILE = "https://www.linkedin.com/in/vijay-kushwah-45985942a";
+const X_PROFILE = "https://x.com/V1jayy";
 const ISSUES_URL = "https://github.com/VijayKun/Unbreak/issues";
 
 /**
@@ -41,7 +42,7 @@ const personJsonLd = {
   name: "Vijay Singh Kushwah",
   jobTitle: "Developer, Indie Hacker and Creator of Unbreak",
   url: `${SITE.baseUrl.replace(/\/$/, "")}/developer`,
-  sameAs: [GITHUB_PROFILE, LINKEDIN_PROFILE],
+  sameAs: [GITHUB_PROFILE, LINKEDIN_PROFILE, X_PROFILE],
 };
 
 const PRINCIPLES = [
@@ -83,6 +84,14 @@ function LinkedInIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
       <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" />
+    </svg>
+  );
+}
+
+function XIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
     </svg>
   );
 }
@@ -155,11 +164,21 @@ export default function DeveloperPage() {
                 <a
                   href={LINKEDIN_PROFILE}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="btn-press inline-flex items-center gap-2.5 h-11 px-5 text-[14px] font-medium text-[#FAFAFA] border border-[#262626] hover:border-[#3F3F46] hover:bg-[#111111] rounded-[3px]"
                 >
                   <LinkedInIcon className="w-4 h-4" />
                   <span>LinkedIn</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={X_PROFILE}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-press inline-flex items-center gap-2.5 h-11 px-5 text-[14px] font-medium text-[#FAFAFA] border border-[#262626] hover:border-[#3F3F46] hover:bg-[#111111] rounded-[3px]"
+                >
+                  <XIcon className="w-4 h-4" />
+                  <span>@V1jayy</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
