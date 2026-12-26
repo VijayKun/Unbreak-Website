@@ -4,11 +4,19 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 const AGENTS = [
-  { name: "Codex", code: "CX" },
-  { name: "Claude Code", code: "CC" },
-  { name: "Cursor", code: "CR" },
-  { name: "Antigravity", code: "AG" },
-  { name: "MCP Clients", code: "MC" },
+  { name: "Codex", logo: "/logos/openai.svg", alt: "OpenAI Codex logo" },
+  { name: "Claude Code", logo: "/logos/claude.svg", alt: "Claude Code logo" },
+  { name: "Cursor", logo: "/logos/cursor.svg", alt: "Cursor logo" },
+  {
+    name: "Antigravity",
+    logo: "/logos/antigravity.svg",
+    alt: "Google Antigravity logo",
+  },
+  {
+    name: "MCP Clients",
+    logo: "/logos/mcp.svg",
+    alt: "Model Context Protocol logo",
+  },
 ] as const;
 
 export function IntegrationsDiagram() {
@@ -38,24 +46,29 @@ export function IntegrationsDiagram() {
 
       {/* Animated Architecture Visualization */}
       <div className="bg-[#111111] border border-[#262626] rounded-[3px] p-6 sm:p-8">
-        <div className="flex items-center justify-between gap-4 pb-5 mb-6 border-b border-[#262626] font-mono text-[11.5px] text-[#8B8B95]">
+        <div className="flex items-center justify-between gap-4 pb-5 mb-6 border-b border-[#262626] font-mono text-[11.5px] text-[#9E9EA8]">
           <span>planned MCP architecture</span>
           <span className="text-[#FBBF24]">local-only boundary</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-[1fr_72px_1fr] gap-5 sm:gap-0 items-center">
-          {/* Left: Intended coding agents */}
+          {/* Left: Intended coding agents with authentic monochrome brand logos */}
           <div className="space-y-2.5">
             {AGENTS.map((agent) => (
               <div
                 key={agent.name}
-                className="flex items-center justify-between gap-3 px-3.5 py-2.5 bg-[#080808] border border-[#262626] rounded-[2px]"
+                className="flex items-center justify-between gap-3 px-4 py-3 bg-[#080808] border border-[#262626] rounded-[2px]"
               >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-6 h-6 shrink-0 inline-flex items-center justify-center bg-[#151515] border border-[#262626] rounded-[2px] font-mono text-[10px] text-[#B4B4BC]">
-                    {agent.code}
-                  </span>
-                  <span className="font-display text-[14.5px] font-medium text-[#FAFAFA] truncate">
+                <div className="flex items-center gap-3 min-w-0">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={agent.logo}
+                    alt={agent.alt}
+                    width={22}
+                    height={22}
+                    className="w-[22px] h-[22px] shrink-0 object-contain opacity-95"
+                  />
+                  <span className="font-display text-[15px] font-medium text-[#FAFAFA] truncate">
                     {agent.name}
                   </span>
                 </div>
@@ -67,13 +80,46 @@ export function IntegrationsDiagram() {
           </div>
 
           {/* Middle: Animated SVG connectors (desktop) */}
-          <div className="hidden sm:flex items-center justify-center h-[240px]" aria-hidden="true">
-            <svg viewBox="0 0 72 240" className="w-full h-full" fill="none">
-              <path d="M0 22 C36 22, 36 120, 72 120" stroke="#3F3F46" strokeWidth="1" strokeDasharray="4 4" className="arch-flow-line" />
-              <path d="M0 71 C36 71, 36 120, 72 120" stroke="#3F3F46" strokeWidth="1" strokeDasharray="4 4" className="arch-flow-line" />
-              <path d="M0 120 L72 120" stroke="#FAFAFA" strokeWidth="1.2" strokeDasharray="4 4" className="arch-flow-line" />
-              <path d="M0 169 C36 169, 36 120, 72 120" stroke="#3F3F46" strokeWidth="1" strokeDasharray="4 4" className="arch-flow-line" />
-              <path d="M0 218 C36 218, 36 120, 72 120" stroke="#3F3F46" strokeWidth="1" strokeDasharray="4 4" className="arch-flow-line" />
+          <div
+            className="hidden sm:flex items-center justify-center h-[258px]"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 72 258" className="w-full h-full" fill="none">
+              <path
+                d="M0 24 C36 24, 36 129, 72 129"
+                stroke="#3F3F46"
+                strokeWidth="1"
+                strokeDasharray="4 4"
+                className="arch-flow-line"
+              />
+              <path
+                d="M0 76 C36 76, 36 129, 72 129"
+                stroke="#3F3F46"
+                strokeWidth="1"
+                strokeDasharray="4 4"
+                className="arch-flow-line"
+              />
+              <path
+                d="M0 129 L72 129"
+                stroke="#FAFAFA"
+                strokeWidth="1.2"
+                strokeDasharray="4 4"
+                className="arch-flow-line"
+              />
+              <path
+                d="M0 182 C36 182, 36 129, 72 129"
+                stroke="#3F3F46"
+                strokeWidth="1"
+                strokeDasharray="4 4"
+                className="arch-flow-line"
+              />
+              <path
+                d="M0 234 C36 234, 36 129, 72 129"
+                stroke="#3F3F46"
+                strokeWidth="1"
+                strokeDasharray="4 4"
+                className="arch-flow-line"
+              />
             </svg>
           </div>
 
@@ -84,15 +130,15 @@ export function IntegrationsDiagram() {
               <img
                 src="/brand/unbreak-logo-white.svg"
                 alt=""
-                width={20}
-                height={20}
+                width={22}
+                height={22}
                 className="shrink-0"
               />
               <span className="font-display text-[17px] font-semibold tracking-[-0.02em] text-[#FAFAFA]">
                 Unbreak
               </span>
             </div>
-            <p className="font-mono text-[11.5px] text-[#8B8B95] mb-4">
+            <p className="font-mono text-[11.5px] text-[#9E9EA8] mb-4">
               Local verification layer
             </p>
             <ul className="space-y-2 font-mono text-[12px] text-[#D4D4D8] border-t border-[#262626] pt-3.5">
