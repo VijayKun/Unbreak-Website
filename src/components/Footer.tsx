@@ -27,12 +27,14 @@ export function Footer() {
             <span className="text-[#3F3F46]" aria-hidden="true">
               /
             </span>
-            <span className="text-[14px] text-[#A1A1AA]">{SITE.tagline}</span>
+            <span className="text-[14px] text-[#A1A1AA] whitespace-nowrap">
+              {SITE.tagline}
+            </span>
           </div>
 
           <nav
             aria-label="Footer"
-            className="flex flex-wrap items-center gap-x-7 gap-y-2 text-[14px] font-medium text-[#C4C4CC]"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] font-medium text-[#C4C4CC] shrink-0"
           >
             <Link href="/docs" className="hover:text-[#FAFAFA] transition-colors">
               Documentation
@@ -64,6 +66,12 @@ export function Footer() {
               className="hover:text-[#FAFAFA] transition-colors"
             >
               About
+            </Link>
+            <Link
+              href="/developer"
+              className="hover:text-[#FAFAFA] transition-colors"
+            >
+              Developer
             </Link>
           </nav>
         </div>

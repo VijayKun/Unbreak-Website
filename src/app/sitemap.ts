@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/docs/contributing",
     "/changelog",
     "/about",
+    "/developer",
   ];
 
   return routes.map((route) => ({

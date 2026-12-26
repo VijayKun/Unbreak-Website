@@ -102,17 +102,24 @@ export default function AboutPage() {
           >
             MIT License
           </a>
-          . The project is maintained on GitHub by{" "}
+          . The project is independently developed and maintained by{" "}
+          <Link
+            href="/developer"
+            className="text-[#FAFAFA] underline underline-offset-4 decoration-[#3F3F46] hover:decoration-[#FAFAFA]"
+          >
+            Vijay Singh Kushwah
+          </Link>{" "}
+          (
           <a
             href="https://github.com/VijayKun"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1 text-[#FAFAFA] underline underline-offset-4 decoration-[#3F3F46] hover:decoration-[#FAFAFA]"
           >
-            VijayKun
+            @VijayKun
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
-          .
+          ).
         </p>
 
         <div className="pt-4 flex flex-wrap items-center gap-4">

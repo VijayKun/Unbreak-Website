@@ -146,6 +146,13 @@ export const EXTRA_SEARCH_ITEMS: DocNavItem[] = [
     summary: "Why Unbreak exists, local-first architecture, principles, and creator VijayKun.",
     keywords: ["about", "creator", "vijaykun", "mit", "open source", "philosophy"],
   },
+  {
+    href: "/developer",
+    title: "Developer",
+    section: "Project",
+    summary: "Vijay Singh Kushwah — Developer, Indie Hacker, and Creator of Unbreak.",
+    keywords: ["developer", "creator", "vijay", "kushwah", "vijaykun", "linkedin", "github", "philosophy"],
+  },
 ];
 
 export const ALL_SEARCH_ITEMS: DocNavItem[] = [...DOCS_FLAT, ...EXTRA_SEARCH_ITEMS];
