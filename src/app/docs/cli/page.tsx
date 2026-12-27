@@ -6,7 +6,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 export const metadata: Metadata = {
   title: "CLI commands",
   description:
-    "Reference for all Unbreak CLI commands and flags verified in v0.3.0 alpha.",
+    "Reference for all Unbreak CLI commands and flags verified in v0.5.0-beta.2.",
 };
 
 const CORE_COMMANDS = [
@@ -44,7 +44,7 @@ export default function CliReferencePage() {
     <DocsShell
       eyebrow="CLI reference"
       title="CLI commands"
-      description="All commands implemented in Unbreak v0.5.0-beta.1. Run commands from the root of the project you control."
+      description="All commands implemented in Unbreak v0.5.0-beta.2. Run commands from the root of the project you control."
     >
       <section className="space-y-4">
         <DocHeading id="core-commands">Core commands</DocHeading>

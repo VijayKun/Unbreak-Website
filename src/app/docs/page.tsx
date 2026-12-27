@@ -9,7 +9,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Documentation",
   description:
-    "Overview of Unbreak v0.3.0 alpha: local-first regression detection, first check workflow, and exit codes.",
+    "Overview of Unbreak v0.5.0-beta.2: local-first regression detection, first check workflow, and exit codes.",
 };
 
 const QUICK_WORKFLOW = `unbreak init
@@ -32,7 +32,7 @@ export default function DocsOverviewPage() {
     <DocsShell
       eyebrow="Getting started"
       title="Unbreak documentation"
-      description="Unbreak v0.5.0-beta.1 (experimental Public Beta, published on npm) is an open-source, local-first CLI and MCP server for AI-assisted regression protection."
+      description="Unbreak v0.5.0-beta.2 (experimental Public Beta, published on npm) is an open-source, local-first CLI and MCP server for AI-assisted regression protection."
     >
       <section className="space-y-4">
         <DocHeading id="what-unbreak-does">What Unbreak does</DocHeading>

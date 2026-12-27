@@ -73,7 +73,7 @@ export function IntegrationsDiagram() {
       <div className="bg-[#111111] border border-[#262626] rounded-[3px] p-5 sm:p-8">
         <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-[#262626] font-mono text-[11.5px] text-[#9E9EA8]">
           <span>local MCP server</span>
-          <span className="text-[#4ADE80]">v0.5.0-beta.1</span>
+          <span className="text-[#4ADE80]">v0.5.0-beta.2</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-[1fr_72px_1fr] gap-5 sm:gap-0 items-center">

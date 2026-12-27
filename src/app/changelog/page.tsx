@@ -7,14 +7,29 @@ import { RELEASE } from "@/lib/release";
 export const metadata: Metadata = {
   title: "Changelog",
   description:
-    "Release timeline for Unbreak including Public Beta v0.5.0-beta.1 published on npm and GitHub Releases.",
+    "Release timeline for Unbreak including Public Beta v0.5.0-beta.2 (documentation and onboarding update) and v0.5.0-beta.1.",
 };
 
 const RELEASES = [
   {
-    version: "0.5.0-beta.1",
-    status: "public beta · published · experimental",
+    version: "0.5.0-beta.2",
+    status: "public beta · latest · docs update",
     latest: true,
+    categories: [
+      {
+        label: "Documentation & onboarding update",
+        items: [
+          "Documentation-only Public Beta release published on npm as unbreak-cli@beta and on GitHub Releases (v0.5.0-beta.2). No runtime or CLI behavior changes.",
+          "While npm's README rendering issue is investigated, use the official website documentation (unbreakcli.pages.dev/docs) and the GitHub README as primary references.",
+          "Experimental release — independent developer acceptance remains deferred.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.5.0-beta.1",
+    status: "public beta · published",
+    latest: false,
     categories: [
       {
         label: "Beta launch milestones",

@@ -38,7 +38,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     featuredOnHome: true,
     question: "Which AI coding agents work with Unbreak?",
     answer:
-      "Unbreak works via the CLI with any editor or coding agent. For the local MCP server in v0.5.0-beta.1, controlled integration tests have passed for Codex and Google Antigravity. Setup instructions are documented for Claude Code and Cursor, which remain untested.",
+      "Unbreak works via the CLI with any editor or coding agent. For the local MCP server in v0.5.0-beta.2, controlled integration tests have passed for Codex and Google Antigravity. Setup instructions are documented for Claude Code and Cursor, which remain untested.",
   },
   {
     id: "different-from-git",
@@ -93,7 +93,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "public-beta-feedback",
     question: "What does experimental Public Beta status mean?",
     answer:
-      "Unbreak v0.5.0-beta.1 is publicly installable from npm and GitHub Releases, but it remains experimental. Independent developer acceptance is deferred while real-world feedback is gathered. Report bugs, false positives, missed regressions or MCP issues at https://github.com/VijayKun/Unbreak/issues.",
+      "Unbreak v0.5.0-beta.2 is publicly installable from npm and GitHub Releases, but it remains experimental. Independent developer acceptance is deferred while real-world feedback is gathered. Report bugs, false positives, missed regressions or MCP issues at https://github.com/VijayKun/Unbreak/issues.",
   },
 ];
 

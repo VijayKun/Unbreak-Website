@@ -35,7 +35,7 @@ export default function FaqPage() {
     <DocsShell
       eyebrow="Frequently asked questions"
       title="FAQ"
-      description="Technical answers derived from the Unbreak documentation and verified v0.5.0-beta.1 implementation."
+      description="Technical answers derived from the Unbreak documentation and verified v0.5.0-beta.2 implementation."
       hideSidebar
     >
       <script

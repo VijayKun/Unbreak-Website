@@ -10,7 +10,7 @@ import { RELEASE } from "@/lib/release";
 export const metadata: Metadata = {
   title: "Installation",
   description:
-    "Install Unbreak v0.5.0-beta.1 from npm (recommended project-local or global) or build from source.",
+    "Install Unbreak v0.5.0-beta.2 from npm (recommended project-local or global) or build from source.",
 };
 
 const SOURCE_CMD = `${SITE.cloneCommand}`;
@@ -28,7 +28,7 @@ export default function InstallationPage() {
     <DocsShell
       eyebrow="Getting started"
       title="Installation"
-      description="Install Unbreak v0.5.0-beta.1 (experimental Public Beta) from npm or build directly from source."
+      description="Install Unbreak v0.5.0-beta.2 (experimental Public Beta) from npm or build directly from source."
     >
       <section className="space-y-4">
         <DocHeading id="prerequisites">1. Prerequisites</DocHeading>
@@ -129,7 +129,18 @@ export default function InstallationPage() {
         </p>
         <CodeBlock code={SOURCE_CMD} label="from source" language="sh" />
         <p className="text-[14px] text-[#9E9EA8]">
-          For repository development checks and validation fixtures, see{" "}
+          Note: While npm&apos;s README rendering issue is investigated, use this
+          official documentation or the{" "}
+          <a
+            href={SITE.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="text-[#FAFAFA] underline underline-offset-4 decoration-[#3F3F46] hover:decoration-[#FAFAFA]"
+          >
+            GitHub README
+          </a>{" "}
+          for complete usage guides. For repository development checks and
+          validation fixtures, see{" "}
           <Link
             href="/docs/contributing"
             className="text-[#FAFAFA] underline underline-offset-4 decoration-[#3F3F46] hover:decoration-[#FAFAFA]"
