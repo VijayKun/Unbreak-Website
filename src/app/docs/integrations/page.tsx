@@ -91,15 +91,15 @@ export default function IntegrationsPage() {
       <section className="space-y-4">
         <div className="p-4 border border-[#3F3F46] bg-[#111111] rounded-[3px]">
           <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-[#4ADE80] mb-1.5">
-            Local MCP server — Private Beta {SITE.version}
+            Local MCP server — Public Beta {SITE.version}
           </p>
           <p className="text-[15px] leading-[1.6] text-[#D4D4D8]">
             Controlled integration tests have passed for{" "}
             <strong className="text-[#FAFAFA]">Codex</strong> and{" "}
             <strong className="text-[#FAFAFA]">Google Antigravity</strong>.
             Setup instructions are documented for Claude Code and Cursor, which
-            remain untested. Independent developer acceptance and npm
-            publication have not occurred yet.
+            remain untested. This release is experimental and independent
+            developer acceptance is deferred.
           </p>
         </div>
       </section>

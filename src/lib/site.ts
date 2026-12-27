@@ -14,6 +14,8 @@ export const SITE = {
     "Open-source regression protection for AI-assisted software development. Detect broken functionality, visual changes and failing tests before they become bigger problems.",
   githubUrl: "https://github.com/VijayKun/Unbreak",
   githubIssuesUrl: "https://github.com/VijayKun/Unbreak/issues",
+  githubReleaseUrl: RELEASE.githubReleaseUrl,
+  npmUrl: RELEASE.npmUrl,
   githubActionsUrl: "https://github.com/VijayKun/Unbreak/actions",
   githubLicenseUrl: "https://github.com/VijayKun/Unbreak/blob/main/LICENSE",
   githubSecurityUrl: "https://github.com/VijayKun/Unbreak/blob/main/SECURITY.md",

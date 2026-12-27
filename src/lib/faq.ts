@@ -8,8 +8,8 @@ export interface FaqItem {
 }
 
 const installAnswer = RELEASE.npmPublished
-  ? `Install globally with ${RELEASE.npmInstallCommand}, or clone the GitHub repository and build from source with pnpm and Node.js 22, 24 or 26.`
-  : `Unbreak is currently in ${RELEASE.statusLine} and has not been published to npm yet. The planned command (${RELEASE.npmInstallCommand}) is not available. Install from source by cloning https://github.com/VijayKun/Unbreak, running pnpm install --frozen-lockfile, pnpm run build, and npm link.`;
+  ? `Unbreak ${RELEASE.version} is published on npm (experimental Public Beta). Recommended project-local install: ${RELEASE.npmLocalInstallCommand}, then run commands with ${RELEASE.npxCommand}. For global installation: ${RELEASE.npmInstallCommand}. You can also build from source on GitHub.`
+  : `Unbreak is currently in ${RELEASE.statusLine} and has not been published to npm yet. Install from source by cloning https://github.com/VijayKun/Unbreak.`;
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
@@ -90,10 +90,10 @@ export const FAQ_ITEMS: FaqItem[] = [
     answer: installAnswer,
   },
   {
-    id: "private-beta-access",
-    question: "How do I join the Private Beta?",
+    id: "public-beta-feedback",
+    question: "What does experimental Public Beta status mean?",
     answer:
-      "Request beta access or submit feedback through GitHub Issues at https://github.com/VijayKun/Unbreak/issues. Independent developer testing is currently open for v0.5.0-beta.1, and we ask testers to run Unbreak on non-production repositories first.",
+      "Unbreak v0.5.0-beta.1 is publicly installable from npm and GitHub Releases, but it remains experimental. Independent developer acceptance is deferred while real-world feedback is gathered. Report bugs, false positives, missed regressions or MCP issues at https://github.com/VijayKun/Unbreak/issues.",
   },
 ];
 

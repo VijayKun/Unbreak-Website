@@ -1,18 +1,23 @@
 /**
  * Centralized release configuration for Unbreak.
- * Flip `stage` from "private-beta" -> "public-beta" -> "stable"
- * and `npmPublished` to true only once npm registry publication is confirmed.
+ * Official Public Beta v0.5.0-beta.1 published on npm and GitHub.
  */
 export type ReleaseStage = "private-beta" | "public-beta" | "stable";
 
 export const RELEASE = {
-  stage: "private-beta" as ReleaseStage,
-  stageLabel: "Private Beta",
+  stage: "public-beta" as ReleaseStage,
+  stageLabel: "Public Beta",
   version: "v0.5.0-beta.1",
-  statusLine: "Private Beta — v0.5.0-beta.1",
+  statusLine: "Public Beta — v0.5.0-beta.1",
   npmPackage: "unbreak-cli@beta",
+  npmUrl: "https://www.npmjs.com/package/unbreak-cli",
+  githubReleaseUrl:
+    "https://github.com/VijayKun/Unbreak/releases/tag/v0.5.0-beta.1",
+  npmLocalInstallCommand:
+    "npm install --ignore-scripts --save-dev unbreak-cli@beta",
   npmInstallCommand: "npm install -g unbreak-cli@beta",
-  npmPublished: false,
+  npxCommand: "npx --no-install unbreak",
+  npmPublished: true,
   stats: {
     automatedTests: "60",
     validationScenarios: "36",

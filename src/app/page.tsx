@@ -178,7 +178,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Private Beta + Installation & Final CTA */}
+      {/* 7. Public Beta + Installation & Final CTA */}
       <section
         id="installation"
         className="hairline-t py-12 sm:py-16 md:py-24 scroll-mt-20"
@@ -186,26 +186,21 @@ export default function HomePage() {
         <div className="container-page">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-12 lg:gap-16 items-start">
             <RevealBlock>
-              <p className="type-eyebrow mb-4">{RELEASE.stageLabel} · {RELEASE.version}</p>
+              <p className="type-eyebrow mb-4">
+                {RELEASE.stageLabel} · {RELEASE.version} · Experimental
+              </p>
               <h2 className="type-cta text-[#FAFAFA]">
-                <RevealMask>Help test</RevealMask>
-                <RevealMask delay={0.08}>Unbreak in the wild.</RevealMask>
+                <RevealMask>Try Unbreak</RevealMask>
+                <RevealMask delay={0.08}>in your workflow.</RevealMask>
               </h2>
               <p className="type-body mt-5 max-w-[44ch]">
-                Unbreak is currently in {RELEASE.stageLabel.toLowerCase()}.
-                Independent developer testing remains pending — help validate
-                real-world workflows and request access via GitHub.
+                Unbreak {RELEASE.version} is officially published on npm and
+                GitHub Releases as an experimental {RELEASE.stageLabel}.
+                Independent developer acceptance is deferred while real-world
+                feedback is collected.
               </p>
 
               <dl className="mt-6 pt-5 border-t border-[#262626] space-y-2.5 text-[14.5px] text-[#C4C4CC]">
-                <div>
-                  <dt className="inline font-mono text-[12px] uppercase tracking-[0.06em] text-[#9E9EA8] mr-2">
-                    Who:
-                  </dt>
-                  <dd className="inline">
-                    Developers, indie hackers and teams using AI coding agents.
-                  </dd>
-                </div>
                 <div>
                   <dt className="inline font-mono text-[12px] uppercase tracking-[0.06em] text-[#9E9EA8] mr-2">
                     Feedback:
@@ -217,48 +212,93 @@ export default function HomePage() {
                 </div>
                 <div>
                   <dt className="inline font-mono text-[12px] uppercase tracking-[0.06em] text-[#9E9EA8] mr-2">
-                    Time:
+                    Status:
                   </dt>
                   <dd className="inline">
-                    About 15–30 minutes on a non-production repository.
+                    Experimental — test on non-production repositories first.
                   </dd>
                 </div>
               </dl>
 
               <div className="mt-7 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <a
-                  href={SITE.githubIssuesUrl}
+                  href={RELEASE.npmUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="group btn-press inline-flex items-center justify-center gap-2 h-[46px] px-6 text-[14.5px] font-semibold bg-[#FAFAFA] text-[#080808] hover:bg-[#E4E4E7] rounded-[3px]"
                 >
-                  <span>Request beta access</span>
+                  <span>View on npm</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={RELEASE.githubReleaseUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-press inline-flex items-center justify-center gap-1.5 h-[46px] px-6 text-[14.5px] font-medium text-[#FAFAFA] border border-[#262626] hover:border-[#3F3F46] hover:bg-[#111111] rounded-[3px]"
+                >
+                  <span>Release {RELEASE.version}</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px]">
+                <a
+                  href={SITE.githubIssuesUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="link-underline text-[#C4C4CC] hover:text-[#FAFAFA]"
+                >
+                  Share beta feedback
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
                 <Link
                   href="/docs/installation"
-                  className="btn-press inline-flex items-center justify-center gap-1.5 h-[46px] px-6 text-[14.5px] font-medium text-[#FAFAFA] border border-[#262626] hover:border-[#3F3F46] hover:bg-[#111111] rounded-[3px]"
+                  className="link-underline text-[#C4C4CC] hover:text-[#FAFAFA]"
                 >
-                  <span>Installation guide</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  Installation guide
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
               </div>
             </RevealBlock>
 
-            <RevealBlock delay={0.08}>
-              <p className="font-mono text-[12.5px] text-[#9E9EA8] mb-3">
-                Prerequisites: Node.js 22, 24 or 26 · Git · pnpm
-              </p>
-              <CodeBlock code={SITE.cloneCommand} label="install from source" />
-              <div className="mt-4 p-3.5 border border-[#262626] bg-[#111111] rounded-[3px] font-mono text-[12.5px] text-[#C4C4CC]">
-                <span className="text-[#FBBF24]">Planned npm install:</span>{" "}
-                <code className="text-[#FAFAFA]">{RELEASE.npmInstallCommand}</code>
-                <span className="block mt-1 text-[11.5px] text-[#8B8B95]">
-                  {RELEASE.npmPublished
-                    ? "Published and available on npm."
-                    : "Not yet published to npm — use source installation above."}
-                </span>
+            <RevealBlock delay={0.08} className="space-y-4">
+              <div>
+                <p className="font-mono text-[12.5px] text-[#4ADE80] mb-2">
+                  Recommended — project-local install
+                </p>
+                <CodeBlock
+                  code={RELEASE.npmLocalInstallCommand}
+                  label="local install"
+                  language="sh"
+                />
+                <p className="mt-2 font-mono text-[12px] text-[#9E9EA8]">
+                  Run locally with{" "}
+                  <code className="text-[#FAFAFA]">{RELEASE.npxCommand}</code>
+                </p>
               </div>
+
+              <div>
+                <p className="font-mono text-[12.5px] text-[#9E9EA8] mb-2">
+                  Global install
+                </p>
+                <CodeBlock
+                  code={RELEASE.npmInstallCommand}
+                  label="global install"
+                  language="sh"
+                />
+              </div>
+
+              <p className="font-mono text-[12px] text-[#8B8B95]">
+                Prerequisites: Node.js 22, 24 or 26 · Git · Prefer building from
+                source? See{" "}
+                <Link
+                  href="/docs/installation"
+                  className="text-[#C4C4CC] underline underline-offset-4 decoration-[#3F3F46] hover:text-[#FAFAFA]"
+                >
+                  installation docs
+                </Link>
+                .
+              </p>
             </RevealBlock>
           </div>
         </div>

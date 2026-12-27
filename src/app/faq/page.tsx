@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 
 const PAGE_TITLE = "FAQ";
 const PAGE_DESCRIPTION =
-  "Frequently asked questions about Unbreak: regression detection, protected files, AI coding agent compatibility, MCP status, privacy, security, installation, and Private Beta access.";
+  "Frequently asked questions about Unbreak: regression detection, protected files, AI coding agent compatibility, MCP status, privacy, security, npm installation, and Public Beta status.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,

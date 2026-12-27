@@ -7,22 +7,23 @@ import { RELEASE } from "@/lib/release";
 export const metadata: Metadata = {
   title: "Changelog",
   description:
-    "Release timeline for Unbreak including Private Beta v0.5.0-beta.1, watch mode, incremental hashing, MCP server, and earlier milestones.",
+    "Release timeline for Unbreak including Public Beta v0.5.0-beta.1 published on npm and GitHub Releases.",
 };
 
 const RELEASES = [
   {
     version: "0.5.0-beta.1",
-    status: "private beta · current",
+    status: "public beta · published · experimental",
     latest: true,
     categories: [
       {
         label: "Beta launch milestones",
         items: [
+          "Published on npm as unbreak-cli@beta and on GitHub Releases (v0.5.0-beta.1). Experimental release — independent developer acceptance is deferred.",
           "Added local MCP server integration (controlled Codex and Google Antigravity integrations tested; Claude Code and Cursor setup documented, pending verification).",
-          "Added guarded foreground watch mode (`unbreak watch`) with incremental file hashing — 898 ms median edit-to-report latency across 5,000 files (89.3% faster than Phase 5).",
-          "Added individual Vitest case regression detection, deterministic failure grouping and evidence-based corrective prompts (`unbreak prompt`).",
-          "Verified 60 automated tests, 36 controlled validation scenarios and 9/9 cross-platform CI configurations. Independent beta testing is open.",
+          "Added guarded foreground watch mode (unbreak watch) with incremental file hashing — 898 ms median edit-to-report latency across 5,000 files (89.3% faster than Phase 5).",
+          "Added individual Vitest case regression detection, deterministic failure grouping and evidence-based corrective prompts (unbreak prompt).",
+          "Verified 60 automated tests, 36 controlled validation scenarios and 9/9 cross-platform CI configurations.",
         ],
       },
     ],
@@ -75,7 +76,7 @@ export default function ChangelogPage() {
     <DocsShell
       eyebrow="Changelog"
       title="Release timeline"
-      description={`Current stage: ${RELEASE.statusLine}. npm publication (${RELEASE.npmPackage}) is planned and not yet confirmed.`}
+      description={`Current stage: ${RELEASE.statusLine} (experimental, published on npm as ${RELEASE.npmPackage}).`}
       hideSidebar
     >
       <div className="relative pl-7 sm:pl-9 border-l border-[#262626] space-y-12">
@@ -127,16 +128,27 @@ export default function ChangelogPage() {
       </div>
 
       <div className="pt-8 border-t border-[#262626] flex flex-wrap items-center justify-between gap-4 text-[14px] text-[#9E9EA8]">
-        <span>No public release dates are claimed before publication.</span>
-        <a
-          href={`${SITE.githubUrl}/blob/main/CHANGELOG.md`}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1.5 text-[#FAFAFA] underline underline-offset-4 decoration-[#3F3F46] hover:decoration-[#FAFAFA]"
-        >
-          View CHANGELOG.md on GitHub
-          <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-        </a>
+        <span>Experimental Public Beta — independent acceptance deferred.</span>
+        <div className="flex flex-wrap items-center gap-6">
+          <a
+            href={RELEASE.npmUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-[#FAFAFA] underline underline-offset-4 decoration-[#3F3F46] hover:decoration-[#FAFAFA]"
+          >
+            npm
+            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+          <a
+            href={RELEASE.githubReleaseUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-[#FAFAFA] underline underline-offset-4 decoration-[#3F3F46] hover:decoration-[#FAFAFA]"
+          >
+            GitHub release
+            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </DocsShell>
   );
