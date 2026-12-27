@@ -36,8 +36,17 @@ export function Footer() {
             aria-label="Footer"
             className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-6 gap-y-3 w-full sm:w-auto text-[14px] font-medium text-[#C4C4CC] shrink-0"
           >
-            <Link href="/docs" className="hover:text-[#FAFAFA] transition-colors">
-              Documentation
+            <Link
+              href="/docs"
+              className="hover:text-[#FAFAFA] transition-colors"
+            >
+              Docs
+            </Link>
+            <Link
+              href="/faq"
+              className="hover:text-[#FAFAFA] transition-colors"
+            >
+              FAQ
             </Link>
             <a
               href={SITE.githubUrl}

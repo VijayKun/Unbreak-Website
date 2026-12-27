@@ -125,6 +125,13 @@ export const DOCS_TREE: DocNavGroup[] = [
         summary: "Local dev checks, Biome lint, Vitest suites, and reproducible validation fixtures.",
         keywords: ["contributing", "vitest", "lint", "typecheck", "validation", "fixtures"],
       },
+      {
+        href: "/faq",
+        title: "FAQ",
+        section: "Resources",
+        summary: "Detailed technical questions covering regression detection, privacy, MCP, and beta access.",
+        keywords: ["faq", "questions", "git", "pricing", "privacy", "npm", "beta", "requirements"],
+      },
     ],
   },
 ];

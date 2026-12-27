@@ -7,8 +7,10 @@ import { WorkflowSection } from "@/components/WorkflowSection";
 import { CapabilitiesSection } from "@/components/CapabilitiesSection";
 import { BenchmarkSection } from "@/components/BenchmarkSection";
 import { IntegrationsDiagram } from "@/components/IntegrationsDiagram";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { CodeBlock } from "@/components/CodeBlock";
 import { RevealBlock, RevealMask } from "@/components/MotionPrimitives";
+import { HOME_FAQS, buildFaqJsonLd } from "@/lib/faq";
 import { SITE } from "@/lib/site";
 import { RELEASE } from "@/lib/release";
 
@@ -142,6 +144,37 @@ export default function HomePage() {
       <section className="hairline-t py-12 sm:py-16 md:py-22">
         <div className="container-page">
           <IntegrationsDiagram />
+        </div>
+      </section>
+
+      {/* 6.5 FAQ */}
+      <section className="hairline-t py-12 sm:py-16 md:py-22">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(buildFaqJsonLd(HOME_FAQS)),
+          }}
+        />
+        <div className="container-page">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.68fr)_minmax(0,1.32fr)] gap-10 lg:gap-16 items-start">
+            <RevealBlock>
+              <p className="type-eyebrow mb-4">FAQ</p>
+              <h2 className="type-section text-[#FAFAFA]">Common questions.</h2>
+              <p className="type-body mt-4 max-w-[34ch]">
+                Quick answers about verification, privacy, AI coding agents and
+                beta access.
+              </p>
+              <Link
+                href="/faq"
+                className="mt-6 link-underline text-[14.5px] font-medium text-[#FAFAFA]"
+              >
+                Read all technical FAQs
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </RevealBlock>
+
+            <FaqAccordion items={HOME_FAQS} />
+          </div>
         </div>
       </section>
 
