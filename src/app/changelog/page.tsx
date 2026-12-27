@@ -2,32 +2,41 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { DocsShell } from "@/components/DocsShell";
 import { SITE } from "@/lib/site";
+import { RELEASE } from "@/lib/release";
 
 export const metadata: Metadata = {
   title: "Changelog",
   description:
-    "Release timeline synchronized with CHANGELOG.md in the Unbreak repository (latest: 0.3.0 alpha, unreleased).",
+    "Release timeline for Unbreak including Private Beta v0.5.0-beta.1, watch mode, incremental hashing, MCP server, and earlier milestones.",
 };
 
 const RELEASES = [
   {
-    version: "0.3.0",
-    status: "alpha · unreleased",
+    version: "0.5.0-beta.1",
+    status: "private beta · current",
     latest: true,
     categories: [
       {
-        label: "Validation & hardening",
+        label: "Beta launch milestones",
         items: [
-          "Reused a bounded 128 KiB file buffer, checked for concurrent file writes, hardened Windows program lookup and added a configuration writer lock.",
-          "Added bounded hydration waits, released intercepted responses promptly, avoided decoding identical images twice and improved guidance for first use and baseline selection.",
-          "Added disposable Next.js, React and HTML validation projects. Local checks passed 28 automated tests and matched 36 controlled outcomes.",
+          "Added local MCP server integration (controlled Codex integration tested; Claude Code, Cursor and Antigravity setup documented, pending independent verification).",
+          "Added guarded foreground watch mode (`unbreak watch`) with incremental file hashing — 898 ms median edit-to-report latency across 5,000 files (89.3% faster than Phase 5).",
+          "Added individual Vitest case regression detection, deterministic failure grouping and evidence-based corrective prompts (`unbreak prompt`).",
+          "Verified 60 automated tests, 36 controlled validation scenarios and 9/9 cross-platform CI configurations. Independent beta testing is open.",
         ],
       },
+    ],
+  },
+  {
+    version: "0.3.0",
+    status: "alpha · historical",
+    latest: false,
+    categories: [
       {
-        label: "Visual engine",
+        label: "Validation & visual engine",
         items: [
+          "Reused a bounded 128 KiB file buffer, checked for concurrent file writes, hardened Windows program lookup and added a configuration writer lock.",
           "Added optional multi-viewport, full-page and component capture, readiness and masks, PNG and structural comparison, named local revisions, selected approval, pruning and offline HTML.",
-          "Added explicitly authorized read-only interaction assertions and combined functional and visual checks. Preserved legacy CLI and snapshot support.",
         ],
       },
     ],
@@ -41,7 +50,7 @@ const RELEASES = [
         label: "Browser verification",
         items: [
           "Added optional Playwright scans, browser baselines, named link and validity checks, API status checks and consolidated JSON and terminal reporting.",
-          "Hardened Git fallback, credential exclusions, baseline parsing and protection retention. Added a three-platform CI matrix and controlled browser fixtures.",
+          "Hardened Git fallback, credential exclusions, baseline parsing and protection retention.",
         ],
       },
     ],
@@ -66,18 +75,17 @@ export default function ChangelogPage() {
     <DocsShell
       eyebrow="Changelog"
       title="Release timeline"
-      description="Synchronized with CHANGELOG.md in the Unbreak repository. All versions below are unreleased development milestones — no npm package or release tag has been published yet."
+      description={`Current stage: ${RELEASE.statusLine}. npm publication (${RELEASE.npmPackage}) is planned and not yet confirmed.`}
       hideSidebar
     >
       <div className="relative pl-7 sm:pl-9 border-l border-[#262626] space-y-12">
         {RELEASES.map((rel) => (
           <section key={rel.version} className="relative">
-            {/* Timeline dot */}
             <span
               aria-hidden="true"
               className={`absolute -left-[33px] sm:-left-[41px] top-1.5 w-2.5 h-2.5 rounded-full border ${
                 rel.latest
-                  ? "bg-[#FAFAFA] border-[#FAFAFA]"
+                  ? "bg-[#4ADE80] border-[#4ADE80]"
                   : "bg-[#080808] border-[#52525B]"
               }`}
             />
@@ -89,7 +97,7 @@ export default function ChangelogPage() {
               <span
                 className={`font-mono text-[11.5px] uppercase tracking-[0.06em] px-2.5 py-0.5 rounded-[2px] border ${
                   rel.latest
-                    ? "text-[#FAFAFA] border-[#3F3F46] bg-[#151515]"
+                    ? "text-[#4ADE80] border-[#4ADE80]/30 bg-[#4ADE80]/10"
                     : "text-[#9E9EA8] border-[#262626] bg-[#0B0B0B]"
                 }`}
               >
@@ -119,7 +127,7 @@ export default function ChangelogPage() {
       </div>
 
       <div className="pt-8 border-t border-[#262626] flex flex-wrap items-center justify-between gap-4 text-[14px] text-[#9E9EA8]">
-        <span>No release dates are documented for unreleased milestones.</span>
+        <span>No public release dates are claimed before publication.</span>
         <a
           href={`${SITE.githubUrl}/blob/main/CHANGELOG.md`}
           target="_blank"

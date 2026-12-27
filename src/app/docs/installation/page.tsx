@@ -60,8 +60,12 @@ const STEPS = [
     body: (
       <>
         <p>
-          Unbreak v0.3.0 alpha runs from source. npm package publication is not
-          yet confirmed, so clone the repository directly.
+          Unbreak v0.5.0-beta.1 runs from source during Private Beta. The
+          planned npm install command (
+          <code className="font-mono text-[13.5px] text-[#FAFAFA]">
+            npm install -g unbreak-cli@beta
+          </code>
+          ) is not yet published, so clone the repository directly.
         </p>
         <CodeBlock code={CLONE_CMD} label="clone" language="sh" />
       </>
@@ -106,7 +110,7 @@ const STEPS = [
     title: "Verify installation",
     body: (
       <>
-        <p>Confirm the CLI runs and reports version 0.3.0.</p>
+        <p>Confirm the CLI runs and reports version 0.5.0-beta.1.</p>
         <CodeBlock code={VERIFY_CMD} label="verify" language="sh" />
       </>
     ),
@@ -136,7 +140,7 @@ export default function InstallationPage() {
     <DocsShell
       eyebrow="Getting started"
       title="Installation"
-      description="Install Unbreak v0.3.0 alpha from source in six steps. Do not use npm install -g unbreak until registry publication is verified."
+      description="Install Unbreak v0.5.0-beta.1 from source in six steps. Do not use npm install -g unbreak-cli@beta until npm publication is confirmed."
     >
       <div className="space-y-10">
         {STEPS.map((step) => (

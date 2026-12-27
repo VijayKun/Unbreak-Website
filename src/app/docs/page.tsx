@@ -32,7 +32,7 @@ export default function DocsOverviewPage() {
     <DocsShell
       eyebrow="Getting started"
       title="Unbreak documentation"
-      description="Unbreak is an open-source, local-first CLI that gives you an independent check against AI-assisted regressions. Save a baseline before editing, then compare files, package-script outcomes, browser assertions and screenshots on your machine."
+      description="Unbreak v0.5.0-beta.1 (Private Beta) is an open-source, local-first CLI and MCP server for AI-assisted regression protection."
     >
       <section className="space-y-4">
         <DocHeading id="what-unbreak-does">What Unbreak does</DocHeading>

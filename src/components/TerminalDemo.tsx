@@ -15,7 +15,7 @@ type LineKind =
   | "spacer";
 
 interface DemoLine {
-  phase: 1 | 2 | 3 | 4 | 5;
+  phase: 1 | 2 | 3 | 4 | 5 | 6;
   kind: LineKind;
   text: string;
 }
@@ -24,23 +24,24 @@ const PHASES = [
   { id: 1, label: "Baseline", status: "CAPTURING", dot: "bg-[#FAFAFA]" },
   { id: 2, label: "AI Edit", status: "MODIFIED", dot: "bg-[#FBBF24]" },
   { id: 3, label: "Detect", status: "EXIT 1", dot: "bg-[#F87171]" },
-  { id: 4, label: "Evidence", status: "REPORT", dot: "bg-[#E4E4E7]" },
-  { id: 5, label: "Verified", status: "EXIT 0", dot: "bg-[#4ADE80]" },
+  { id: 4, label: "Prompt", status: "EVIDENCE", dot: "bg-[#E4E4E7]" },
+  { id: 5, label: "Repair", status: "FIXING", dot: "bg-[#FBBF24]" },
+  { id: 6, label: "Verified", status: "EXIT 0", dot: "bg-[#4ADE80]" },
 ] as const;
 
 const DEMO_LINES: DemoLine[] = [
-  { phase: 1, kind: "comment", text: "# 1. Establish baseline before editing" },
+  { phase: 1, kind: "comment", text: "# 1. Capture a baseline before editing" },
   { phase: 1, kind: "cmd", text: "unbreak snapshot --trust" },
   { phase: 1, kind: "dim", text: "hashed SHA-256 · protected: package.json" },
   { phase: 1, kind: "pass", text: "test exit 0 · baseline saved" },
   { phase: 1, kind: "spacer", text: "" },
 
-  { phase: 2, kind: "comment", text: "# 2. AI agent edits repository" },
+  { phase: 2, kind: "comment", text: "# 2. AI agent introduces a regression" },
   { phase: 2, kind: "dim", text: "modified  verify.cjs" },
   { phase: 2, kind: "warn", text: "modified  package.json (protected)" },
   { phase: 2, kind: "spacer", text: "" },
 
-  { phase: 3, kind: "comment", text: "# 3. Verify changes against baseline" },
+  { phase: 3, kind: "comment", text: "# 3. Unbreak detects the regression" },
   { phase: 3, kind: "cmd", text: "unbreak check --trust" },
   { phase: 3, kind: "fail", text: 'PROTECTED modified "package.json"' },
   { phase: 3, kind: "dim", text: '  modified "verify.cjs"' },
@@ -48,16 +49,21 @@ const DEMO_LINES: DemoLine[] = [
   { phase: 3, kind: "fail", text: "Regression detected (exit 1)" },
   { phase: 3, kind: "spacer", text: "" },
 
-  { phase: 4, kind: "comment", text: "# 4. Actionable evidence for correction" },
-  { phase: 4, kind: "cmd", text: "unbreak report" },
-  { phase: 4, kind: "prompt", text: "expected unchanged -> actual modified (package.json)" },
-  { phase: 4, kind: "prompt", text: "expected exit 0 -> actual exit 1 (verify.cjs)" },
+  { phase: 4, kind: "comment", text: "# 4. Generate an evidence-based corrective prompt" },
+  { phase: 4, kind: "cmd", text: "unbreak prompt" },
+  { phase: 4, kind: "prompt", text: "Restore protected file package.json to baseline state." },
+  { phase: 4, kind: "prompt", text: "Fix new test failure in verify.cjs (baseline exit 0 -> exit 1)." },
   { phase: 4, kind: "spacer", text: "" },
 
-  { phase: 5, kind: "comment", text: "# 5. Re-verify after fix" },
-  { phase: 5, kind: "cmd", text: "unbreak check --trust" },
-  { phase: 5, kind: "pass", text: "protected files unchanged · test exit 0" },
-  { phase: 5, kind: "pass", text: "No new verified failures (exit 0)" },
+  { phase: 5, kind: "comment", text: "# 5. Regression is repaired" },
+  { phase: 5, kind: "dim", text: "restored  package.json" },
+  { phase: 5, kind: "dim", text: "fixed     verify.cjs" },
+  { phase: 5, kind: "spacer", text: "" },
+
+  { phase: 6, kind: "comment", text: "# 6. Verification passes" },
+  { phase: 6, kind: "cmd", text: "unbreak check --trust" },
+  { phase: 6, kind: "pass", text: "protected files unchanged · test exit 0" },
+  { phase: 6, kind: "pass", text: "No new verified failures (exit 0)" },
 ];
 
 export function TerminalDemo() {
@@ -71,7 +77,6 @@ export function TerminalDemo() {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     reducedMotionRef.current = mq.matches;
     if (!mq.matches) {
-      // Start slightly pre-populated so the terminal feels alive and never empty on frame 1
       setLineIndex(4);
       setTypedChars(0);
       setIsPlaying(true);
@@ -100,13 +105,13 @@ export function TerminalDemo() {
 
     const delay =
       active.kind === "cmd"
-        ? 240
+        ? 230
         : active.kind === "comment"
-          ? 200
+          ? 190
           : active.kind === "spacer"
-            ? 140
+            ? 120
             : active.kind === "fail"
-              ? 180
+              ? 170
               : 140;
 
     const timer = window.setTimeout(() => {
@@ -120,9 +125,9 @@ export function TerminalDemo() {
   const activePhaseObj = useMemo(() => {
     const id =
       lineIndex >= DEMO_LINES.length
-        ? 5
+        ? 6
         : DEMO_LINES[Math.min(lineIndex, DEMO_LINES.length - 1)].phase;
-    return PHASES.find((p) => p.id === id) ?? PHASES[4];
+    return PHASES.find((p) => p.id === id) ?? PHASES[5];
   }, [lineIndex]);
 
   function handleReplay() {
@@ -211,7 +216,6 @@ export function TerminalDemo() {
       <div className="relative">
         <TerminalSnowCap />
         <div className="bg-[#111111] border border-[#262626] rounded-[3px] overflow-hidden">
-          {/* Header with dynamic status indicator */}
           <div className="flex items-center justify-between gap-3 px-4 h-12 border-b border-[#262626] bg-[#0B0B0B]">
             <div className="flex items-center gap-3 min-w-0">
               <span className="text-[12.5px] font-mono font-medium text-[#FAFAFA] truncate">
@@ -266,9 +270,9 @@ export function TerminalDemo() {
             </div>
           </div>
 
-          {/* Interactive step bar — horizontally scrollable on narrow phones */}
+          {/* 6-step interactive tab bar — horizontally scrollable on narrow phones */}
           <div
-            className="flex sm:grid sm:grid-cols-5 overflow-x-auto scroll-x-clean border-b border-[#262626] bg-[#0D0D0D]"
+            className="flex sm:grid sm:grid-cols-6 overflow-x-auto scroll-x-clean border-b border-[#262626] bg-[#0D0D0D]"
             role="tablist"
             aria-label="Terminal demonstration steps"
           >
@@ -283,7 +287,7 @@ export function TerminalDemo() {
                   role="tab"
                   aria-selected={isCurrent}
                   onClick={() => jumpToPhase(phase.id)}
-                  className={`relative py-3 sm:py-2.5 px-3 sm:px-1 min-w-[74px] sm:min-w-0 shrink-0 sm:shrink text-[11.5px] sm:text-[12px] font-mono transition-colors text-center whitespace-nowrap ${
+                  className={`relative py-3 sm:py-2.5 px-3 sm:px-1 min-w-[70px] sm:min-w-0 shrink-0 sm:shrink text-[11px] sm:text-[11.5px] font-mono transition-colors text-center whitespace-nowrap ${
                     isCurrent
                       ? "text-[#FAFAFA] bg-[#161616] font-medium"
                       : isDone
@@ -297,7 +301,7 @@ export function TerminalDemo() {
                       isCurrent
                         ? phase.id === 3
                           ? "bg-[#F87171]"
-                          : phase.id === 5
+                          : phase.id === 6
                             ? "bg-[#4ADE80]"
                             : "bg-[#FAFAFA]"
                         : "bg-transparent"
@@ -309,10 +313,9 @@ export function TerminalDemo() {
             })}
           </div>
 
-          {/* Output body — crisp 13.5–14px mono */}
           <div
             ref={scrollRef}
-            className="p-4 sm:p-5 font-mono text-[13.5px] sm:text-[14px] leading-[1.68] h-[400px] sm:h-[426px] overflow-y-auto overflow-x-auto scroll-x-clean"
+            className="p-4 sm:p-5 font-mono text-[13px] sm:text-[13.5px] leading-[1.68] h-[400px] sm:h-[426px] overflow-y-auto overflow-x-auto scroll-x-clean"
             role="region"
             aria-label="Illustrative Unbreak CLI terminal session"
             aria-live="off"
@@ -337,7 +340,7 @@ export function TerminalDemo() {
       </div>
 
       <p className="mt-3 text-[12.5px] font-mono text-[#8B8B95]">
-        Illustrative output adapted from{" "}
+        Illustrative demonstration based on{" "}
         <a
           href="https://github.com/VijayKun/Unbreak#example-from-a-local-verification"
           target="_blank"
@@ -346,7 +349,7 @@ export function TerminalDemo() {
         >
           README.md
         </a>
-        . Timestamps and baseline IDs omitted.
+        . Timestamps, baseline IDs and prompt wording are representative.
       </p>
     </div>
   );

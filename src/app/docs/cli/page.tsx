@@ -19,6 +19,8 @@ const CORE_COMMANDS = [
   { cmd: "unbreak diff [--json] [--baseline <id>]", desc: "Compare working tree files against the active or specified baseline." },
   { cmd: "unbreak check [--trust] [--browser] [--visual] [--json] [--baseline <id>]", desc: "Verify files, protected paths, scripts and optional browser/visual checks." },
   { cmd: "unbreak report [--json] [--html]", desc: "Read the last saved result without rerunning checks, or write offline HTML." },
+  { cmd: "unbreak prompt [--group <id>] [--json]", desc: "Generate local evidence-based corrective prompts from grouped regression findings." },
+  { cmd: "unbreak watch [--trust] [--debounce <ms>] [--cooldown <ms>]", desc: "Monitor a working tree continuously against a pinned baseline with incremental hashing." },
 ] as const;
 
 const BROWSER_VISUAL_COMMANDS = [
@@ -42,7 +44,7 @@ export default function CliReferencePage() {
     <DocsShell
       eyebrow="CLI reference"
       title="CLI commands"
-      description="All commands implemented in the Unbreak v0.3.0 alpha source checkout. Run commands from the root of the project you control."
+      description="All commands implemented in Unbreak v0.5.0-beta.1. Run commands from the root of the project you control."
     >
       <section className="space-y-4">
         <DocHeading id="core-commands">Core commands</DocHeading>

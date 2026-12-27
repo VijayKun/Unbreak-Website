@@ -10,6 +10,7 @@ import { IntegrationsDiagram } from "@/components/IntegrationsDiagram";
 import { CodeBlock } from "@/components/CodeBlock";
 import { RevealBlock, RevealMask } from "@/components/MotionPrimitives";
 import { SITE } from "@/lib/site";
+import { RELEASE } from "@/lib/release";
 
 export default function HomePage() {
   return (
@@ -19,53 +20,55 @@ export default function HomePage() {
         <WinterSnow />
         <div className="container-page relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] gap-10 lg:gap-12 items-center">
-            {/* Editorial Copy — balanced left column with CTAs directly underneath */}
             <div className="min-w-0">
-              <p className="type-eyebrow mb-5">Open-source developer tool</p>
+              <p className="type-eyebrow mb-5 inline-flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4ADE80]" aria-hidden="true" />
+                <span>{RELEASE.statusLine}</span>
+              </p>
 
-              <h1 className="type-hero text-[#FAFAFA]">
+              <h1 className="type-hero text-[#FAFAFA] !text-[clamp(2.5rem,4.6vw,4.5rem)]">
                 <RevealMask immediate delay={0.05}>
-                  Build more.
+                  AI breaks your code.
                 </RevealMask>
                 <RevealMask immediate delay={0.16}>
-                  Break less.
+                  Unbreak catches it.
                 </RevealMask>
               </h1>
 
-              <p className="type-body mt-6 max-w-[44ch]">
-                The safety layer for AI coding agents. Detect regressions,
-                protect critical files and verify what changed before shipping
-                your code.
+              <p className="type-body mt-6 max-w-[46ch]">
+                Open-source regression protection for AI-assisted software
+                development. Detect broken functionality, visual changes and
+                failing tests before they become bigger problems.
               </p>
 
               <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
-                <Link
-                  href="#installation"
+                <a
+                  href={SITE.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
                   className="group btn-press inline-flex items-center justify-center gap-2 h-[46px] px-6 text-[14.5px] font-semibold bg-[#FAFAFA] text-[#080808] hover:bg-[#E4E4E7] rounded-[3px]"
                 >
-                  <span>Get started</span>
+                  <span>View on GitHub</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+                <Link
+                  href="/docs"
+                  className="group btn-press inline-flex items-center justify-center gap-2 h-[46px] px-6 text-[14.5px] font-medium text-[#FAFAFA] border border-[#262626] hover:border-[#3F3F46] hover:bg-[#111111] rounded-[3px]"
+                >
+                  <span>Documentation</span>
                   <ArrowRight
                     className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </Link>
-                <a
-                  href={SITE.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-press inline-flex items-center justify-center gap-1.5 h-[46px] px-6 text-[14.5px] font-medium text-[#FAFAFA] border border-[#262626] hover:border-[#3F3F46] hover:bg-[#111111] rounded-[3px]"
-                >
-                  <span>View on GitHub</span>
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </a>
               </div>
 
-              <p className="mt-7 font-mono text-[13px] text-[#8B8B95]">
-                Open source · Local-first · MIT · {SITE.version}
+              <p className="mt-7 font-mono text-[13px] text-[#9E9EA8]">
+                <span className="text-[#FAFAFA] font-medium">{SITE.tagline}</span>{" "}
+                · Open source · Local-first · MIT
               </p>
             </div>
 
-            {/* Right column: Upgraded terminal with organic snow drift */}
             <div className="min-w-0 lg:pt-2">
               <TerminalDemo />
             </div>
@@ -128,21 +131,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Performance & Local-first Architecture */}
+      {/* 5. Verification Statistics, Benchmark & Local-first Architecture */}
       <section className="hairline-t py-12 sm:py-16 md:py-22">
         <div className="container-page">
           <BenchmarkSection />
         </div>
       </section>
 
-      {/* 6. Agent Integrations Architecture */}
+      {/* 6. MCP Integration Architecture */}
       <section className="hairline-t py-12 sm:py-16 md:py-22">
         <div className="container-page">
           <IntegrationsDiagram />
         </div>
       </section>
 
-      {/* 7. Installation & Final CTA */}
+      {/* 7. Private Beta + Installation & Final CTA */}
       <section
         id="installation"
         className="hairline-t py-12 sm:py-16 md:py-24 scroll-mt-20"
@@ -150,47 +153,79 @@ export default function HomePage() {
         <div className="container-page">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-12 lg:gap-16 items-start">
             <RevealBlock>
-              <p className="type-eyebrow mb-4">Get started</p>
+              <p className="type-eyebrow mb-4">{RELEASE.stageLabel} · {RELEASE.version}</p>
               <h2 className="type-cta text-[#FAFAFA]">
-                <RevealMask>Move fast.</RevealMask>
-                <RevealMask delay={0.08}>Keep what works.</RevealMask>
+                <RevealMask>Help test</RevealMask>
+                <RevealMask delay={0.08}>Unbreak in the wild.</RevealMask>
               </h2>
               <p className="type-body mt-5 max-w-[44ch]">
-                The {SITE.version} release runs from source. Clone the
-                repository, build the CLI and start verifying locally.
+                Unbreak is currently in {RELEASE.stageLabel.toLowerCase()}.
+                Independent developer testing remains pending — help validate
+                real-world workflows and request access via GitHub.
               </p>
 
-              <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
-                <Link
-                  href="/docs/installation"
-                  className="group btn-press inline-flex items-center justify-center gap-2 h-[46px] px-6 text-[14.5px] font-semibold bg-[#FAFAFA] text-[#080808] hover:bg-[#E4E4E7] rounded-[3px]"
-                >
-                  <span>Installation guide</span>
-                  <ArrowRight
-                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
+              <dl className="mt-6 pt-5 border-t border-[#262626] space-y-2.5 text-[14.5px] text-[#C4C4CC]">
+                <div>
+                  <dt className="inline font-mono text-[12px] uppercase tracking-[0.06em] text-[#9E9EA8] mr-2">
+                    Who:
+                  </dt>
+                  <dd className="inline">
+                    Developers, indie hackers and teams using AI coding agents.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="inline font-mono text-[12px] uppercase tracking-[0.06em] text-[#9E9EA8] mr-2">
+                    Feedback:
+                  </dt>
+                  <dd className="inline">
+                    Setup friction, false positives, missed regressions and MCP
+                    compatibility.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="inline font-mono text-[12px] uppercase tracking-[0.06em] text-[#9E9EA8] mr-2">
+                    Time:
+                  </dt>
+                  <dd className="inline">
+                    About 15–30 minutes on a non-production repository.
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="mt-7 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <a
-                  href={SITE.githubUrl}
+                  href={SITE.githubIssuesUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-press inline-flex items-center justify-center gap-1.5 h-[46px] px-6 text-[14.5px] font-medium text-[#FAFAFA] border border-[#262626] hover:border-[#3F3F46] hover:bg-[#111111] rounded-[3px]"
+                  className="group btn-press inline-flex items-center justify-center gap-2 h-[46px] px-6 text-[14.5px] font-semibold bg-[#FAFAFA] text-[#080808] hover:bg-[#E4E4E7] rounded-[3px]"
                 >
-                  <span>View source</span>
+                  <span>Request beta access</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
+                <Link
+                  href="/docs/installation"
+                  className="btn-press inline-flex items-center justify-center gap-1.5 h-[46px] px-6 text-[14.5px] font-medium text-[#FAFAFA] border border-[#262626] hover:border-[#3F3F46] hover:bg-[#111111] rounded-[3px]"
+                >
+                  <span>Installation guide</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
               </div>
             </RevealBlock>
 
             <RevealBlock delay={0.08}>
-              <p className="font-mono text-[12.5px] text-[#8B8B95] mb-3">
+              <p className="font-mono text-[12.5px] text-[#9E9EA8] mb-3">
                 Prerequisites: Node.js 22, 24 or 26 · Git · pnpm
               </p>
               <CodeBlock code={SITE.cloneCommand} label="install from source" />
-              <p className="mt-3 font-mono text-[12px] text-[#8B8B95]">
-                npm registry publication is not yet confirmed for this alpha.
-              </p>
+              <div className="mt-4 p-3.5 border border-[#262626] bg-[#111111] rounded-[3px] font-mono text-[12.5px] text-[#C4C4CC]">
+                <span className="text-[#FBBF24]">Planned npm install:</span>{" "}
+                <code className="text-[#FAFAFA]">{RELEASE.npmInstallCommand}</code>
+                <span className="block mt-1 text-[11.5px] text-[#8B8B95]">
+                  {RELEASE.npmPublished
+                    ? "Published and available on npm."
+                    : "Not yet published to npm — use source installation above."}
+                </span>
+              </div>
             </RevealBlock>
           </div>
         </div>

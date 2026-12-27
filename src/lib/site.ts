@@ -1,3 +1,5 @@
+import { RELEASE } from "./release";
+
 /**
  * Toggle the subtle seasonal winter snowfall and snow accumulation effect.
  * When false, the site renders cleanly without snowfall or snow caps.
@@ -7,10 +9,11 @@ export const WINTER_THEME_ENABLED = true;
 export const SITE = {
   name: "Unbreak",
   tagline: "Build more. Break less.",
-  positioning: "The safety layer for AI coding agents.",
+  positioning: "Open-source regression protection for AI-assisted software development.",
   description:
-    "Unbreak is an open-source, local-first developer tool that detects regressions, protects critical files and verifies AI-generated code changes.",
+    "Open-source regression protection for AI-assisted software development. Detect broken functionality, visual changes and failing tests before they become bigger problems.",
   githubUrl: "https://github.com/VijayKun/Unbreak",
+  githubIssuesUrl: "https://github.com/VijayKun/Unbreak/issues",
   githubActionsUrl: "https://github.com/VijayKun/Unbreak/actions",
   githubLicenseUrl: "https://github.com/VijayKun/Unbreak/blob/main/LICENSE",
   githubSecurityUrl: "https://github.com/VijayKun/Unbreak/blob/main/SECURITY.md",
@@ -19,10 +22,11 @@ cd Unbreak
 pnpm install --frozen-lockfile
 pnpm run build
 npm link`,
-  version: "0.3.0 alpha",
+  version: RELEASE.version,
+  statusLine: RELEASE.statusLine,
   license: "MIT",
   // Set NEXT_PUBLIC_SITE_URL once the production domain is confirmed.
-  baseUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://github.com/VijayKun/Unbreak",
+  baseUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://unbreakcli.pages.dev",
 } as const;
 
 export const NAV_LINKS = [

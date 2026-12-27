@@ -29,7 +29,6 @@ export function CapabilitiesSection() {
   const [testFailed, setTestFailed] = useState(true);
   const [revealedLines, setRevealedLines] = useState<number>(REPORT_LINES.length);
 
-  // Protect: briefly show clean state, then flag unexpected protected-file modification
   useEffect(() => {
     if (!protectInView) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -41,7 +40,6 @@ export function CapabilitiesSection() {
     return () => window.clearTimeout(t);
   }, [protectInView]);
 
-  // Detect: animate test outcome transitioning from exit 0 to NEW exit 1
   useEffect(() => {
     if (!detectInView) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -53,7 +51,6 @@ export function CapabilitiesSection() {
     return () => window.clearTimeout(t);
   }, [detectInView]);
 
-  // Understand: progressively reveal structured evidence lines
   useEffect(() => {
     if (!understandInView) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -79,28 +76,33 @@ export function CapabilitiesSection() {
       >
         <div>
           <p className="font-mono text-[12.5px] text-[#9E9EA8] mb-2">01</p>
-          <h3 className="font-display text-[32px] sm:text-[38px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#FAFAFA]">
+          <h3 className="font-display text-[30px] sm:text-[38px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#FAFAFA]">
             Protect.
           </h3>
-          <p className="mt-3 text-[16.5px] leading-[1.65] text-[#C4C4CC] max-w-[42ch]">
-            Guard critical files and glob patterns with SHA-256 working-byte
-            inventory. Unexpected edits are flagged immediately without
-            reverting your code.
-          </p>
+          <ul className="mt-4 space-y-2 text-[15.5px] leading-[1.6] text-[#C4C4CC]">
+            <li>Project snapshots and baseline protection</li>
+            <li>Incremental SHA-256 file hashing</li>
+            <li>
+              Continuous filesystem monitoring (
+              <code className="font-mono text-[13.5px] text-[#FAFAFA]">
+                unbreak watch
+              </code>
+              )
+            </li>
+          </ul>
           <Link
-            href="/docs"
+            href="/docs/concepts"
             className="mt-5 link-underline text-[14.5px] font-medium text-[#FAFAFA]"
           >
-            Protected file configuration
+            Baselines &amp; watch mode
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
 
-        {/* Technical Visual: Protected manifest strip */}
-        <div className="bg-[#111111] border border-[#262626] rounded-[3px] overflow-hidden font-mono text-[13.5px]">
+        <div className="bg-[#111111] border border-[#262626] rounded-[3px] overflow-hidden font-mono text-[13px] sm:text-[13.5px]">
           <div className="px-4 py-2.5 border-b border-[#262626] bg-[#0B0B0B] flex items-center justify-between text-[12px] text-[#9E9EA8]">
-            <span>protected rules · SHA-256</span>
-            <span>illustrative</span>
+            <span>protected rules · incremental SHA-256</span>
+            <span>watch ready</span>
           </div>
           <div className="divide-y divide-[#262626]">
             <motion.div
@@ -116,7 +118,7 @@ export function CapabilitiesSection() {
             >
               <span className="text-[#FAFAFA]">package.json</span>
               <span
-                className={`text-[12.5px] font-medium transition-colors ${
+                className={`text-[12px] font-medium transition-colors ${
                   pkgFlagged ? "text-[#F87171]" : "text-[#4ADE80]"
                 }`}
               >
@@ -125,11 +127,11 @@ export function CapabilitiesSection() {
             </motion.div>
             <div className="px-4 py-3 flex items-center justify-between gap-4 border-l-2 border-l-transparent">
               <span className="text-[#D4D4D8]">src/auth/**</span>
-              <span className="text-[#4ADE80] text-[12.5px]">UNCHANGED</span>
+              <span className="text-[#4ADE80] text-[12px]">UNCHANGED</span>
             </div>
             <div className="px-4 py-3 flex items-center justify-between gap-4 border-l-2 border-l-transparent">
               <span className="text-[#D4D4D8]">tsconfig.json</span>
-              <span className="text-[#4ADE80] text-[12.5px]">UNCHANGED</span>
+              <span className="text-[#4ADE80] text-[12px]">UNCHANGED</span>
             </div>
           </div>
         </div>
@@ -142,16 +144,16 @@ export function CapabilitiesSection() {
       >
         <div>
           <p className="font-mono text-[12.5px] text-[#9E9EA8] mb-2">02</p>
-          <h3 className="font-display text-[32px] sm:text-[38px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#FAFAFA]">
+          <h3 className="font-display text-[30px] sm:text-[38px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#FAFAFA]">
             Detect.
           </h3>
-          <p className="mt-3 text-[16.5px] leading-[1.65] text-[#C4C4CC] max-w-[42ch]">
-            Catch newly failing package scripts, optional Chromium route and API
-            checks, and masked screenshot differences separately from
-            pre-existing issues.
-          </p>
+          <ul className="mt-4 space-y-2 text-[15.5px] leading-[1.6] text-[#C4C4CC]">
+            <li>Functional browser regression detection</li>
+            <li>Visual regression detection across screen sizes</li>
+            <li>Individual test regression detection (Vitest JSON)</li>
+          </ul>
           <Link
-            href="/docs"
+            href="/docs/verification"
             className="mt-5 link-underline text-[14.5px] font-medium text-[#FAFAFA]"
           >
             Verification layers &amp; flags
@@ -159,17 +161,16 @@ export function CapabilitiesSection() {
           </Link>
         </div>
 
-        {/* Technical Visual: Multi-layer verification matrix */}
-        <div className="bg-[#111111] border border-[#262626] rounded-[3px] overflow-hidden font-mono text-[13.5px]">
+        <div className="bg-[#111111] border border-[#262626] rounded-[3px] overflow-hidden font-mono text-[13px] sm:text-[13.5px]">
           <div className="px-4 py-2.5 border-b border-[#262626] bg-[#0B0B0B] flex items-center justify-between text-[12px] text-[#9E9EA8]">
             <span>verification matrix</span>
             <span>baseline vs current</span>
           </div>
           <div className="divide-y divide-[#262626]">
-            <div className="px-4 py-3 grid grid-cols-[110px_1fr_auto] gap-3 items-center border-l-2 border-l-transparent">
+            <div className="px-4 py-3 grid grid-cols-[100px_1fr_auto] gap-3 items-center border-l-2 border-l-transparent">
               <span className="text-[#9E9EA8]">script</span>
               <span className="text-[#FAFAFA]">build</span>
-              <span className="text-[#4ADE80] text-[12.5px]">exit 0</span>
+              <span className="text-[#4ADE80] text-[12px]">exit 0</span>
             </div>
             <motion.div
               animate={{
@@ -178,29 +179,29 @@ export function CapabilitiesSection() {
                   : "rgba(0, 0, 0, 0)",
               }}
               transition={{ duration: 0.35, ease: EASE_OUT }}
-              className={`px-4 py-3 grid grid-cols-[110px_1fr_auto] gap-3 items-center border-l-2 transition-colors ${
+              className={`px-4 py-3 grid grid-cols-[100px_1fr_auto] gap-3 items-center border-l-2 transition-colors ${
                 testFailed ? "border-l-[#F87171]" : "border-l-transparent"
               }`}
             >
-              <span className="text-[#9E9EA8]">script</span>
-              <span className="text-[#FAFAFA]">test</span>
+              <span className="text-[#9E9EA8]">vitest</span>
+              <span className="text-[#FAFAFA]">auth.spec</span>
               <span
-                className={`text-[12.5px] font-medium transition-colors ${
+                className={`text-[12px] font-medium transition-colors ${
                   testFailed ? "text-[#F87171]" : "text-[#4ADE80]"
                 }`}
               >
                 {testFailed ? "NEW exit 1" : "exit 0"}
               </span>
             </motion.div>
-            <div className="px-4 py-3 grid grid-cols-[110px_1fr_auto] gap-3 items-center border-l-2 border-l-transparent">
+            <div className="px-4 py-3 grid grid-cols-[100px_1fr_auto] gap-3 items-center border-l-2 border-l-transparent">
               <span className="text-[#9E9EA8]">--browser</span>
               <span className="text-[#D4D4D8]">GET /api/health</span>
-              <span className="text-[#4ADE80] text-[12.5px]">200 OK</span>
+              <span className="text-[#4ADE80] text-[12px]">200 OK</span>
             </div>
-            <div className="px-4 py-3 grid grid-cols-[110px_1fr_auto] gap-3 items-center border-l-2 border-l-transparent">
+            <div className="px-4 py-3 grid grid-cols-[100px_1fr_auto] gap-3 items-center border-l-2 border-l-transparent">
               <span className="text-[#9E9EA8]">--visual</span>
-              <span className="text-[#D4D4D8]">/ (desktop)</span>
-              <span className="text-[#FBBF24] text-[12.5px]">REVIEW</span>
+              <span className="text-[#D4D4D8]">desktop / mobile</span>
+              <span className="text-[#FBBF24] text-[12px]">REVIEW</span>
             </div>
           </div>
         </div>
@@ -213,24 +214,30 @@ export function CapabilitiesSection() {
       >
         <div>
           <p className="font-mono text-[12.5px] text-[#9E9EA8] mb-2">03</p>
-          <h3 className="font-display text-[32px] sm:text-[38px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#FAFAFA]">
+          <h3 className="font-display text-[30px] sm:text-[38px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#FAFAFA]">
             Understand.
           </h3>
-          <p className="mt-3 text-[16.5px] leading-[1.65] text-[#C4C4CC] max-w-[42ch]">
-            Produce local terminal, JSON and private offline HTML reports with
-            expected values, observed outcomes and evidence ready for review.
-          </p>
+          <ul className="mt-4 space-y-2 text-[15.5px] leading-[1.6] text-[#C4C4CC]">
+            <li>Deterministic failure grouping</li>
+            <li>
+              Evidence-based corrective prompts (
+              <code className="font-mono text-[13.5px] text-[#FAFAFA]">
+                unbreak prompt
+              </code>
+              )
+            </li>
+            <li>Terminal, JSON, offline HTML reports &amp; local MCP server</li>
+          </ul>
           <Link
-            href="/docs"
+            href="/docs/cli"
             className="mt-5 link-underline text-[14.5px] font-medium text-[#FAFAFA]"
           >
-            Reading local reports
+            Reports, prompts &amp; CLI
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
 
-        {/* Technical Visual: Progressively revealed structured finding */}
-        <div className="bg-[#111111] border border-[#262626] rounded-[3px] overflow-hidden font-mono text-[13px] sm:text-[13.5px] leading-[1.7]">
+        <div className="bg-[#111111] border border-[#262626] rounded-[3px] overflow-hidden font-mono text-[12.5px] sm:text-[13.5px] leading-[1.7]">
           <div className="px-4 py-2.5 border-b border-[#262626] bg-[#0B0B0B] flex items-center justify-between text-[12px] text-[#9E9EA8]">
             <span>.unbreak/report.json (excerpt)</span>
             <span className="text-[#F87171]">critical</span>

@@ -31,7 +31,7 @@ const hasConfiguredDomain = Boolean(process.env.NEXT_PUBLIC_SITE_URL);
 
 export const metadata: Metadata = {
   title: {
-    default: "Unbreak — Regression Detection for AI Coding Agents",
+    default: "Unbreak — AI breaks your code. Unbreak catches it.",
     template: "%s — Unbreak",
   },
   description: SITE.description,
@@ -44,15 +44,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE.name,
-    title: "Unbreak — Regression Detection for AI Coding Agents",
+    title: "Unbreak — AI breaks your code. Unbreak catches it.",
     description: SITE.description,
     locale: "en_US",
     ...(hasConfiguredDomain ? { url: SITE.baseUrl } : {}),
+    images: [
+      {
+        url: "/brand/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Unbreak — AI breaks your code. Unbreak catches it.",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
-    title: "Unbreak — Regression Detection for AI Coding Agents",
+    card: "summary_large_image",
+    title: "Unbreak — AI breaks your code. Unbreak catches it.",
     description: SITE.description,
+    images: ["/brand/og-image.png"],
   },
   robots: {
     index: true,
