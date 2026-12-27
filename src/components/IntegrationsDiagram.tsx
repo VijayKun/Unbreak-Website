@@ -29,8 +29,8 @@ const AGENTS = [
     name: "Antigravity",
     logo: "/logos/antigravity.svg",
     alt: "Google Antigravity logo",
-    badge: "documented",
-    tone: "text-[#FBBF24]",
+    badge: "tested",
+    tone: "text-[#4ADE80]",
   },
   {
     name: "MCP Clients",
@@ -55,10 +55,10 @@ export function IntegrationsDiagram() {
           generate corrective prompts directly.
         </p>
         <p className="mt-4 font-mono text-[12.5px] text-[#C4C4CC] leading-[1.6]">
-          <span className="text-[#4ADE80]">Codex</span> has been verified in a
-          controlled integration test.{" "}
-          <span className="text-[#FBBF24]">Claude Code, Cursor &amp; Antigravity</span>{" "}
-          have documented setup instructions and remain unverified.
+          <span className="text-[#4ADE80]">Codex &amp; Antigravity</span> have
+          been verified in controlled integration tests.{" "}
+          <span className="text-[#FBBF24]">Claude Code &amp; Cursor</span> have
+          documented setup instructions and remain untested.
         </p>
         <Link
           href="/docs/integrations"
@@ -143,7 +143,7 @@ export function IntegrationsDiagram() {
               <path d="M0 24 C36 24, 36 129, 72 129" stroke="#4ADE80" strokeWidth="1.1" strokeDasharray="4 4" className="arch-flow-line" />
               <path d="M0 76 C36 76, 36 129, 72 129" stroke="#3F3F46" strokeWidth="1" strokeDasharray="4 4" className="arch-flow-line" />
               <path d="M0 129 L72 129" stroke="#FAFAFA" strokeWidth="1.2" strokeDasharray="4 4" className="arch-flow-line" />
-              <path d="M0 182 C36 182, 36 129, 72 129" stroke="#3F3F46" strokeWidth="1" strokeDasharray="4 4" className="arch-flow-line" />
+              <path d="M0 182 C36 182, 36 129, 72 129" stroke="#4ADE80" strokeWidth="1.1" strokeDasharray="4 4" className="arch-flow-line" />
               <path d="M0 234 C36 234, 36 129, 72 129" stroke="#3F3F46" strokeWidth="1" strokeDasharray="4 4" className="arch-flow-line" />
             </svg>
           </div>

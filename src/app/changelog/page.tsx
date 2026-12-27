@@ -19,7 +19,7 @@ const RELEASES = [
       {
         label: "Beta launch milestones",
         items: [
-          "Added local MCP server integration (controlled Codex integration tested; Claude Code, Cursor and Antigravity setup documented, pending independent verification).",
+          "Added local MCP server integration (controlled Codex and Google Antigravity integrations tested; Claude Code and Cursor setup documented, pending verification).",
           "Added guarded foreground watch mode (`unbreak watch`) with incremental file hashing — 898 ms median edit-to-report latency across 5,000 files (89.3% faster than Phase 5).",
           "Added individual Vitest case regression detection, deterministic failure grouping and evidence-based corrective prompts (`unbreak prompt`).",
           "Verified 60 automated tests, 36 controlled validation scenarios and 9/9 cross-platform CI configurations. Independent beta testing is open.",

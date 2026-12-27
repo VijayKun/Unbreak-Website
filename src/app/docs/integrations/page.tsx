@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "MCP & agent integrations",
   description:
-    "How AI coding agents connect to Unbreak's local MCP server: controlled Codex verification status and documented setup for other clients.",
+    "Verified Codex and Google Antigravity MCP integrations, documented setup for Claude Code and Cursor, and CLI workflow details.",
 };
 
 const DIRECTORY = [
@@ -18,7 +18,15 @@ const DIRECTORY = [
     status: "Tested",
     tone: "text-[#4ADE80] border-[#4ADE80]/30 bg-[#4ADE80]/10",
     notes:
-      "Verified in a controlled integration test against Unbreak's local MCP server for inspecting baselines, detecting regressions, retrieving evidence and generating corrective prompts.",
+      "Verified in a controlled autonomous regression-and-repair integration test against Unbreak's local MCP server.",
+  },
+  {
+    code: "AG",
+    name: "Antigravity",
+    status: "Tested",
+    tone: "text-[#4ADE80] border-[#4ADE80]/30 bg-[#4ADE80]/10",
+    notes:
+      "Verified in a controlled integration test: seven native MCP tools discovered, baseline retrieval and trust-gated verification passed, plus CLI-based regression detection and autonomous repair.",
   },
   {
     code: "CC",
@@ -36,13 +44,32 @@ const DIRECTORY = [
     notes:
       "Setup instructions are documented for compatible MCP clients, but end-to-end Cursor verification has not been completed yet.",
   },
+] as const;
+
+const ANTIGRAVITY_RESULTS = [
   {
-    code: "AG",
-    name: "Antigravity",
-    status: "Documented",
-    tone: "text-[#FBBF24] border-[#FBBF24]/30 bg-[#FBBF24]/10",
-    notes:
-      "Setup instructions are documented for compatible MCP clients, but end-to-end Antigravity verification has not been completed yet.",
+    scope: "Native MCP",
+    result: "Seven native MCP tools discovered.",
+  },
+  {
+    scope: "Native MCP",
+    result: "Native status and baseline retrieval passed.",
+  },
+  {
+    scope: "Native MCP",
+    result: "Unauthorized script execution correctly rejected.",
+  },
+  {
+    scope: "Native MCP",
+    result: "Trusted execution authorization passed after server restart.",
+  },
+  {
+    scope: "Native MCP",
+    result: "Native MCP verification returned exit code 0 with zero findings.",
+  },
+  {
+    scope: "CLI workflow",
+    result: "CLI-based regression detection and autonomous repair passed.",
   },
 ] as const;
 
@@ -64,13 +91,15 @@ export default function IntegrationsPage() {
       <section className="space-y-4">
         <div className="p-4 border border-[#3F3F46] bg-[#111111] rounded-[3px]">
           <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-[#4ADE80] mb-1.5">
-            Local MCP server — {SITE.version}
+            Local MCP server — Private Beta {SITE.version}
           </p>
           <p className="text-[15px] leading-[1.6] text-[#D4D4D8]">
-            The controlled <strong className="text-[#FAFAFA]">Codex</strong>{" "}
-            integration has been tested. Setup instructions exist for Claude
-            Code, Cursor and Antigravity, though those clients remain unverified
-            during the current {SITE.version} private beta.
+            Controlled integration tests have passed for{" "}
+            <strong className="text-[#FAFAFA]">Codex</strong> and{" "}
+            <strong className="text-[#FAFAFA]">Google Antigravity</strong>.
+            Setup instructions are documented for Claude Code and Cursor, which
+            remain untested. Independent developer acceptance and npm
+            publication have not occurred yet.
           </p>
         </div>
       </section>
@@ -109,6 +138,82 @@ export default function IntegrationsPage() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="space-y-4">
+        <DocHeading id="antigravity-verification">
+          Verified Google Antigravity results
+        </DocHeading>
+        <p className="text-[#C4C4CC]">
+          Controlled verification tested two distinct paths —{" "}
+          <strong className="text-[#FAFAFA]">native MCP tool calls</strong> and
+          the <strong className="text-[#FAFAFA]">CLI-based repair loop</strong>:
+        </p>
+        <div className="overflow-x-auto border border-[#262626] rounded-[3px]">
+          <table className="w-full text-left text-[14.5px] border-collapse">
+            <thead>
+              <tr className="bg-[#111111] border-b border-[#262626]">
+                <th className="py-3 px-4 font-mono text-[12px] text-[#A1A1AA] font-medium w-36">
+                  Path
+                </th>
+                <th className="py-3 px-4 font-mono text-[12px] text-[#A1A1AA] font-medium">
+                  Observed result
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#262626]">
+              {ANTIGRAVITY_RESULTS.map((row) => (
+                <tr key={row.result}>
+                  <td className="py-3 px-4 font-mono text-[12.5px] text-[#4ADE80] whitespace-nowrap">
+                    {row.scope}
+                  </td>
+                  <td className="py-3 px-4 text-[#D4D4D8]">{row.result}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-[13.5px] text-[#9E9EA8]">
+          Note: Native MCP verification checks status, baselines and
+          trust-gated execution directly through MCP tools; regression detection
+          and autonomous repair were exercised through the CLI workflow.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <DocHeading id="mcp-troubleshooting">
+          MCP server troubleshooting
+        </DocHeading>
+        <ul className="space-y-3 text-[15px] text-[#C4C4CC] list-disc list-inside">
+          <li>
+            <strong className="text-[#FAFAFA]">
+              Tools not appearing after registration:
+            </strong>{" "}
+            confirm the MCP server command points to the built{" "}
+            <code className="font-mono text-[13.5px] text-[#FAFAFA]">
+              dist/cli.js
+            </code>{" "}
+            entrypoint and reload/restart the client so it re-discovers the
+            seven native MCP tools.
+          </li>
+          <li>
+            <strong className="text-[#FAFAFA]">
+              Trusted execution rejected after changing configuration:
+            </strong>{" "}
+            Unbreak rejects unauthorized script execution by default. After
+            updating trust or environment authorization, restart the MCP server
+            process so the refreshed authorization takes effect.
+          </li>
+          <li>
+            <strong className="text-[#FAFAFA]">Stale baseline or status:</strong>{" "}
+            verify you are targeting the intended project root and confirm the
+            active baseline with native status retrieval or{" "}
+            <code className="font-mono text-[13.5px] text-[#FAFAFA]">
+              unbreak status
+            </code>
+            .
+          </li>
+        </ul>
       </section>
 
       <section className="space-y-4">
