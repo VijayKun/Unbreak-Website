@@ -1,25 +1,25 @@
 /**
  * Centralized release configuration for Unbreak.
- * Official Public Beta v0.5.0-beta.2 published on npm and GitHub.
+ * Official Public Beta v0.5.0-beta.3 published on npm and GitHub.
  */
 export type ReleaseStage = "private-beta" | "public-beta" | "stable";
 
 export const RELEASE = {
   stage: "public-beta" as ReleaseStage,
   stageLabel: "Public Beta",
-  version: "v0.5.0-beta.2",
-  statusLine: "Public Beta — v0.5.0-beta.2",
+  version: "v0.5.0-beta.3",
+  statusLine: "Public Beta — v0.5.0-beta.3",
   npmPackage: "unbreak-cli@beta",
-  npmUrl: "https://www.npmjs.com/package/unbreak-cli/v/0.5.0-beta.2",
+  npmUrl: "https://www.npmjs.com/package/unbreak-cli/v/0.5.0-beta.3",
   githubReleaseUrl:
-    "https://github.com/VijayKun/Unbreak/releases/tag/v0.5.0-beta.2",
+    "https://github.com/VijayKun/Unbreak/releases/tag/v0.5.0-beta.3",
   npmLocalInstallCommand:
     "npm install --ignore-scripts --save-dev unbreak-cli@beta",
   npmInstallCommand: "npm install -g unbreak-cli@beta",
   npxCommand: "npx --no-install unbreak",
   npmPublished: true,
   stats: {
-    automatedTests: "60",
+    automatedTests: "66",
     validationScenarios: "36",
     ciMatrix: "9/9",
     watchLatencyReduction: "89.3%",

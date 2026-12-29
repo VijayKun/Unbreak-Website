@@ -7,14 +7,31 @@ import { RELEASE } from "@/lib/release";
 export const metadata: Metadata = {
   title: "Changelog",
   description:
-    "Release timeline for Unbreak including Public Beta v0.5.0-beta.2 (documentation and onboarding update) and v0.5.0-beta.1.",
+    "Release timeline for Unbreak including Public Beta v0.5.0-beta.3, v0.5.0-beta.2, and v0.5.0-beta.1.",
 };
 
 const RELEASES = [
   {
-    version: "0.5.0-beta.2",
-    status: "public beta · latest · docs update",
+    version: "0.5.0-beta.3",
+    status: "public beta · latest",
     latest: true,
+    categories: [
+      {
+        label: "Compatibility, configuration & diagnostics",
+        items: [
+          "Improved browser installation compatibility for optional Playwright / Chromium checks.",
+          "Added trailing-slash navigation configuration support for browser route assertions.",
+          "Improved actionable MCP diagnostics to clarify setup, server state and authorization issues.",
+          "Expanded automated test coverage from 60 to 66 passing tests.",
+          "Completed portfolio field validation: 24 visual comparisons, 8 component-level reviews, successful native Antigravity verification and a measured 4-minute-42-second full onboarding run. Experimental release — independent developer acceptance remains outstanding.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.5.0-beta.2",
+    status: "public beta · docs update",
+    latest: false,
     categories: [
       {
         label: "Documentation & onboarding update",

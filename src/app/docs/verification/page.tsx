@@ -124,12 +124,66 @@ export default function VerificationPage() {
       <section className="space-y-4">
         <DocHeading id="alpha-validation">Alpha validation summary</DocHeading>
         <p>
-          The v0.3.0 alpha validation runner matched{" "}
+          The controlled validation runner matched{" "}
           <strong className="text-[#FAFAFA]">36 of 36</strong> expected
           scenario outcomes across three small synthetic fixtures (Next.js,
           Static HTML and React SPA) on Windows with Node 24.20.0. These results
           describe those controlled fixtures only and are not an estimate of
           accuracy on arbitrary production repositories.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <DocHeading id="portfolio-field-validation">
+          Portfolio field validation (v0.5.0-beta.3)
+        </DocHeading>
+        <p>
+          During v0.5.0-beta.3 field validation on a real portfolio project,
+          Unbreak completed end-to-end onboarding and verification with the
+          following observed results:
+        </p>
+        <div className="overflow-x-auto border border-[#262626] rounded-[3px]">
+          <table className="w-full text-left text-[14.5px] border-collapse">
+            <thead>
+              <tr className="bg-[#111111] border-b border-[#262626]">
+                <th className="py-3 px-4 font-mono text-[12px] text-[#A1A1AA] font-medium">
+                  Measurement
+                </th>
+                <th className="py-3 px-4 font-mono text-[12px] text-[#A1A1AA] font-medium">
+                  Observed result
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#262626]">
+              <tr>
+                <td className="py-3 px-4 text-[#FAFAFA]">Full onboarding duration</td>
+                <td className="py-3 px-4 font-mono text-[#FAFAFA]">4 min 42 sec</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 text-[#FAFAFA]">Visual comparisons</td>
+                <td className="py-3 px-4 font-mono text-[#FAFAFA]">24</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 text-[#FAFAFA]">Component-level reviews</td>
+                <td className="py-3 px-4 font-mono text-[#FAFAFA]">8</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 text-[#FAFAFA]">Native Antigravity MCP verification</td>
+                <td className="py-3 px-4 font-mono text-[#4ADE80]">Passed</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 text-[#FAFAFA]">Automated tests</td>
+                <td className="py-3 px-4 font-mono text-[#FAFAFA]">66 passed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-[13.5px] text-[#9E9EA8]">
+          Context: Measured during a single controlled portfolio onboarding
+          session including configuration, baseline capture and verification.
+          Timings vary by machine, repository size and network conditions.
+          Independent developer acceptance remains outstanding for this
+          experimental Public Beta.
         </p>
       </section>
     </DocsShell>

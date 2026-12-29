@@ -85,8 +85,22 @@ export default function TroubleshootingPage() {
         <DocHeading id="chromium-libraries">Chromium headless shell setup</DocHeading>
         <p>
           Run <code className="font-mono text-[14px]">unbreak browser install</code>{" "}
-          once for optional browser and visual checks. Linux hosts may require
-          standard Chromium system libraries before Playwright can launch.
+          once for optional browser and visual checks. v0.5.0-beta.3 improves
+          browser installation compatibility across environments. Linux hosts may
+          still require standard Chromium system libraries before Playwright can
+          launch.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <DocHeading id="mcp-diagnostics">Actionable MCP diagnostics</DocHeading>
+        <p>
+          v0.5.0-beta.3 improves MCP diagnostic messages for missing server
+          builds, stale authorization and project-root mismatches. Confirm your
+          client points to the built{" "}
+          <code className="font-mono text-[14px]">dist/cli.js</code>{" "}
+          entrypoint and restart the MCP server after changing trust
+          authorization settings.
         </p>
       </section>
     </DocsShell>

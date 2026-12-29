@@ -93,6 +93,12 @@ export default function ConfigurationPage() {
           alongside the core fields. Use public, stable labels and static paths
           without query strings or fragments.
         </p>
+        <p className="text-[14.5px] text-[#C4C4CC]">
+          <strong className="text-[#FAFAFA]">Trailing-slash navigation (v0.5.0-beta.3):</strong>{" "}
+          if your static server or framework normalizes routes with or without
+          trailing slashes, configure your route paths to match the served
+          canonical form so link and navigation assertions compare consistently.
+        </p>
         <CodeBlock code={BROWSER_CONFIG} label="browser config" language="json" />
       </section>
 

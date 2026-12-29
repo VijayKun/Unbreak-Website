@@ -10,7 +10,7 @@ import { RELEASE } from "@/lib/release";
 export const metadata: Metadata = {
   title: "Installation",
   description:
-    "Install Unbreak v0.5.0-beta.2 from npm (recommended project-local or global) or build from source.",
+    "Install Unbreak v0.5.0-beta.3 from npm (recommended project-local or global) or build from source.",
 };
 
 const SOURCE_CMD = `${SITE.cloneCommand}`;
@@ -28,7 +28,7 @@ export default function InstallationPage() {
     <DocsShell
       eyebrow="Getting started"
       title="Installation"
-      description="Install Unbreak v0.5.0-beta.2 (experimental Public Beta) from npm or build directly from source."
+      description="Install Unbreak v0.5.0-beta.3 (experimental Public Beta) from npm or build directly from source."
     >
       <section className="space-y-4">
         <DocHeading id="prerequisites">1. Prerequisites</DocHeading>
